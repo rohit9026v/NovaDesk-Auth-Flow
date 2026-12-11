@@ -1,8 +1,10 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { email, z } from "zod";
+import {  z } from "zod";
 import { Link } from "react-router-dom";
+import useAuth from "../hooks/useAuth";
+
 
 const signUpSchema = z
   .object({
@@ -34,8 +36,7 @@ const SignUp = () => {
   });
 
   const onSubmit = async (data) => {
-    console.log("Form Data:", data);
-    reset();
+    
   };
 
   return (
