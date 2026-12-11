@@ -2,6 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { email, z } from "zod";
+import { Link } from "react-router-dom";
 
 const signUpSchema = z
   .object({
@@ -23,7 +24,7 @@ const signUpSchema = z
     path: ["confirmPassword"],
   });
 
-const Sign_up = () => {
+const SignUp = () => {
   const {
     register,
     handleSubmit,
@@ -43,9 +44,9 @@ const Sign_up = () => {
         <h1 className="font-extrabold text-2xl">Create an account</h1>
         <div className="flex gap-1">
           <p className="text-gray-500 text-xs">Already have an account?</p>
-          <a className="text-blue-900 font-bold text-xs cursor-pointer">
-            Log in
-          </a>
+          <Link
+          to="/"
+           className="text-blue-900 font-bold text-xs">Log in</Link>
         </div>
       </div>
 
@@ -161,4 +162,4 @@ const Sign_up = () => {
   );
 };
 
-export default Sign_up;
+export default SignUp;

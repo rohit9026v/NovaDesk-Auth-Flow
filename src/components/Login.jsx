@@ -1,7 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
+import { Link } from "react-router-dom";
 import z, { optional } from "zod";
+
 
 const loginSchema = z.object({
   email: z
@@ -14,6 +16,8 @@ const loginSchema = z.object({
 });
 
 const Login = () => {
+  const [isVisible, setIsVisible] = useState(true);
+
   const {
     register,
     handleSubmit,
@@ -32,9 +36,9 @@ const Login = () => {
         <h1 className="text-3xl font-extrabold">Welcome back</h1>
         <div className="flex gap-1 text-sm">
           <p className="text-gray-500 ">Don't have an account?</p>
-          <a href="" className="text-blue-900 font-bold cursor-pointer">
+          <Link to="/signup" className="text-blue-900 font-bold">
             Sign up
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -63,28 +67,45 @@ const Login = () => {
             <label htmlFor="password" className="font-semibold">
               Password
             </label>
-            <a
-              href=""
+            <Link
+              to="/forgot"
               className="text-blue-900 font-bold text-sm cursor-pointer"
             >
               Forgot password?
-            </a>
+            </Link>
+          </div>
+          <div className=" flex rounded-lg w-96 p-2 border-gray-300 border justify-between items-center bg-gray-100 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out">
+            <input
+              type={isVisible === true ? "text" : "password"}
+              className=" flex-1 outline-0"
+              id="pasword"
+              placeholder="Enter your password"
+              {...register("password")}
+            />
+            <button
+              type="button"
+              className="w-6 cursor-pointer transition ease-in-out active:scale-90 overflow-hidden duration-150"
+              onClick={() => {
+                isVisible === true ? setIsVisible(false) : setIsVisible(true);
+              }}
+            >
+              {isVisible ? (
+                <img className="w-full" src="./src/assets/icons/hide.png" alt="" />
+              ) : (
+                <img className="w-full" src="./src/assets/icons/show.png" alt="" />
+              )}
+            </button>
           </div>
 
-          <input
-            type="password"
-            id="password"
-            className="rounded-lg w-96 border-gray-300 border bg-gray-100 p-2 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
-            placeholder="Enter your password"
-            {...register("password")}
-          />
           {errors.password && (
             <p className="text-red-500"> {errors.password.message}</p>
           )}
         </div>
         <div className="flex items-center gap-1 cursor-pointer">
-          <input type="checkbox" id="rememberMe" {...register("rememberMe")} />{" "}
-          <label className="cursor-pointer" htmlFor="rememberMe">Remember me</label>
+          <input type="checkbox" id="rememberMe" {...register("rememberMe")} />
+          <label className="cursor-pointer" htmlFor="rememberMe">
+            Remember me
+          </label>
         </div>
 
         <div>

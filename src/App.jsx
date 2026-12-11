@@ -1,24 +1,22 @@
-import React from 'react'
-import Sign_up from './components/Sign_up'
-import Branding from './components/Branding'
-import Login from './components/Login'
-import Signed_up from './components/Signed_up'
-import Forgot from './components/Forgot'
-import ResetPass from './components/ResetPass'
-import LoggedIn from './components/LoggedIn'
+import React from "react";
+import { Route, Routes } from "react-router-dom";
+import Home from "./components/Home";
+import SignUp from "./components/SignUp";
+import Login from "./components/Login";
+import Forgot from "./components/Forgot";
 
 const App = () => {
   return (
-    <div className='grid grid-cols-1 md:grid-cols-2 w-full h-screen' >
-      {/* <Branding /> */}
-      {/* <Sign_up /> */}
-      {/* <Login /> */}
-      {/* <Signed_up name={"Rohit"} email={"rohit9026v@gmail.com"}/> */}
-      {/* <Forgot /> */}
-      {/* <ResetPass email={"rohit9026v@gmail.com"}/> */}
-      <LoggedIn />
-    </div>
-  )
-}
+    <>
+      <Routes>
+        <Route path="/" element={<Home />}>
+          <Route index element={<Login/>} />
+          <Route path="signup" element={<SignUp />} />
+          <Route path="forgot" element={<Forgot />} />
+        </Route>
+      </Routes>
+    </>
+  );
+};
 
-export default App
+export default App;

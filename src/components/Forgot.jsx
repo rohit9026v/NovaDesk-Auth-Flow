@@ -2,6 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import z, { optional } from "zod";
+import { useNavigate } from "react-router-dom";
 
 const forgotSchema = z.object({
   email: z
@@ -12,6 +13,8 @@ const forgotSchema = z.object({
 });
 
 const Forgot = () => {
+  const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
@@ -28,11 +31,14 @@ const Forgot = () => {
     <div className="flex justify-center py-12">
       <div className="flex flex-col gap-10">
         <div>
-          <a className="flex items-center font-semibold" href="">
-            {" "}
+          <button
+            type="button"
+            onClick={() => {navigate(-1)}}
+            className="flex items-center font-semibold cursor-pointer"
+          >
             <img className="w-5" src="./src/assets/icons/arrow.png" alt="" />
             Back to log in
-          </a>
+          </button>
         </div>
 
         <div className="flex flex-col gap-2">
