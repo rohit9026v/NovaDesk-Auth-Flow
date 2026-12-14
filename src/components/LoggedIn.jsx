@@ -1,6 +1,11 @@
 import React from "react";
+import useAuth from "../hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 
 const LoggedIn = () => {
+  const { user, setUser } = useAuth();
+  const navigate = useNavigate();
+
   return (
     <div className="flex flex-col w-screen min-h-screen">
       <div className="flex justify-between items-center border-b text-white border-[#2A275A] px-4 py-2 bg-[#131136]">
@@ -18,6 +23,10 @@ const LoggedIn = () => {
           </div>
           <button
             type="button"
+            onClick={() => {
+              setUser({});
+              navigate("/");
+            }}
             className="rounded-xl border text-[#FFFFFF] border-white py-0.5 px-3 cursor-pointer active:scale-95 transition duration-200 ease-in-out"
           >
             Log out
@@ -41,7 +50,9 @@ const LoggedIn = () => {
           </div>
 
           <div className="flex flex-col gap-1 items-center justify-center">
-            <h1 className="text-4xl font-bold">Welcome back, Rohit!</h1>
+            <h1 className="text-4xl font-bold">
+              Welcome back,{user.userName}!
+            </h1>
             <p className="text-[#A5B4FC] text-lg">
               You are successfully logged in to your NovaDesk workspace.
             </p>
@@ -64,7 +75,7 @@ const LoggedIn = () => {
                     <h3>Account Name:</h3>
                   </div>
                   <div>
-                    <p>Rohit</p>
+                    <p>{user.userName}</p>
                   </div>
                 </div>
 
@@ -78,7 +89,7 @@ const LoggedIn = () => {
                     <h3>Email:</h3>
                   </div>
                   <div>
-                    <p>rohit9026v@gmail.com</p>
+                    <p>{user.email}</p>
                   </div>
                 </div>
 
@@ -188,6 +199,10 @@ const LoggedIn = () => {
           <div>
             <button
               type="button"
+              onClick={() => {
+                setUser({});
+                navigate("/");
+              }}
               className="flex gap-1 items-center bg-[#5246E5] p-4 rounded-2xl text-lg cursor-pointer transition ease-in-out duration-200 hover:bg-[#4338CA] active:scale-95 font-semibold"
             >
               Log out of NovaDesk

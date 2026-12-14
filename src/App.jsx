@@ -5,6 +5,8 @@ import SignUp from "./components/SignUp";
 import Login from "./components/Login";
 import Forgot from "./components/Forgot";
 import NotFound from "./components/NotFound";
+import LoggedIn from "./components/LoggedIn";
+import Passreset from "./components/Passreset";
 
 const App = () => {
   return (
@@ -14,7 +16,9 @@ const App = () => {
           <Route index element={<Login />} />
           <Route path="signup" element={<SignUp />} />
           <Route path="forgot" element={<Forgot />} />
+          <Route path="reset" element={<Passreset />} />
         </Route>
+        <Route path="/loggedIn" element={<LoggedIn />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>

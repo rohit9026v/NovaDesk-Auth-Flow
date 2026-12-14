@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {  z } from "zod";
-import { Link } from "react-router-dom";
-import useAuth from "../hooks/useAuth";
-
+import { z } from "zod";
+import { Link, useNavigate } from "react-router-dom";
+import useLocal from "../hooks/useLocal";
+import view from "../assets/icons/view.png";
+import hide from "../assets/icons/hide.png";
 
 const signUpSchema = z
   .object({
@@ -27,16 +28,36 @@ const signUpSchema = z
   });
 
 const SignUp = () => {
+  const { setLocal, getLocal } = useLocal();
+  const [isVisible, setIsVisible] = useState(false);
+  const [isConfirmVisible, setIsConfirmVisible] = useState(false);
+
+  const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(signUpSchema),
+    defaultValues: {
+      userName: "",
+      email: "",
+      password: "",
+    },
   });
 
-  const onSubmit = async (data) => {
-    
+  const onSubmit = (data) => {
+    const usersArr = getLocal("novadesk_users") || [];
+    const existingUser = usersArr.some((item) => item.email === data.email);
+    if (existingUser) {
+      alert("user already registered");
+    } else {
+      setLocal("novadesk_users", data);
+    }
+    reset();
+    navigate("/");
   };
 
   return (
@@ -45,9 +66,9 @@ const SignUp = () => {
         <h1 className="font-extrabold text-2xl">Create an account</h1>
         <div className="flex gap-1">
           <p className="text-gray-500 text-xs">Already have an account?</p>
-          <Link
-          to="/"
-           className="text-blue-900 font-bold text-xs">Log in</Link>
+          <Link to="/" className="text-blue-900 font-bold text-xs">
+            Log in
+          </Link>
         </div>
       </div>
 
@@ -83,13 +104,22 @@ const SignUp = () => {
 
         <div className="flex flex-col gap-1">
           <label htmlFor="password">Password</label>
-          <input
-            type="password"
-            id="password"
-            className="rounded-lg w-96 border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
-            placeholder="8+ charachers"
-            {...register("password")}
-          />
+          <div className="flex rounded-lg w-96 border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out">
+            <input
+              type={isVisible ? "text" : "password"}
+              id="password"
+              className="outline-none flex-1"
+              placeholder="8+ charachers"
+              {...register("password")}
+            />
+            <button
+              onClick={() => setIsVisible((prev) => !prev)}
+              className="w-5 cursor-pointer transition ease-in-out active:scale-90 duration-100"
+            >
+              <img className="w-full" src={isVisible ? hide : view} alt="" />
+            </button>
+          </div>
+
           {errors.password && (
             <p className="text-red-500">{errors.password.message}</p>
           )}
@@ -97,12 +127,26 @@ const SignUp = () => {
 
         <div className="flex flex-col gap-1">
           <label htmlFor="confirmPass">Confirm Password</label>
-          <input
-            type="password"
-            id="confirmPass"
-            className="rounded-lg w-96 border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
-            {...register("confirmPassword")}
-          />
+          <div className=" flex rounded-lg w-96 border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out">
+            <input
+              className="flex-1 outline-none"
+              type={isConfirmVisible ? "text" : "password"}
+              id="confirmPass"
+              placeholder="confirm your password"
+              {...register("confirmPassword")}
+            />
+            <button
+              onClick={() => setIsConfirmVisible((prev) => !prev)}
+              className="w-5 cursor-pointer transition ease-in-out active:scale-90 duration-100"
+            >
+              <img
+                className="w-full"
+                src={isConfirmVisible ? hide : view}
+                alt=""
+              />
+            </button>
+          </div>
+
           {errors.confirmPassword && (
             <p className="text-red-500">{errors.confirmPassword.message}</p>
           )}

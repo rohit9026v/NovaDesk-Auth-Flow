@@ -1,9 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { Link} from "react-router-dom";
 import z, { optional } from "zod";
-
+import view from "../assets/icons/view.png";
+import hide from "../assets/icons/hide.png";
+import useLocal from "../hooks/useLocal";
+import useAuthAction from "../hooks/useAuthAction";
 
 const loginSchema = z.object({
   email: z
@@ -16,7 +19,9 @@ const loginSchema = z.object({
 });
 
 const Login = () => {
-  const [isVisible, setIsVisible] = useState(true);
+  const [isVisible, setIsVisible] = useState(false);
+  const { getLocal } = useLocal();
+  const {login} = useAuthAction();
 
   const {
     register,
@@ -27,7 +32,7 @@ const Login = () => {
   });
 
   const onSubmit = (data) => {
-    console.log(data);
+    login(data)
   };
 
   return (
@@ -76,7 +81,7 @@ const Login = () => {
           </div>
           <div className=" flex rounded-lg w-96 p-2 border-gray-300 border justify-between items-center bg-gray-100 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out">
             <input
-              type={isVisible === true ? "text" : "password"}
+              type={isVisible ? "text" : "password"}
               className=" flex-1 outline-0"
               id="pasword"
               placeholder="Enter your password"
@@ -84,16 +89,16 @@ const Login = () => {
             />
             <button
               type="button"
-              className="w-6 cursor-pointer transition ease-in-out active:scale-90 overflow-hidden duration-150"
+              className="w-5 cursor-pointer transition ease-in-out active:scale-90 overflow-hidden duration-150"
               onClick={() => {
-                isVisible === true ? setIsVisible(false) : setIsVisible(true);
+                setIsVisible((prev) => !prev);
               }}
             >
-              {isVisible ? (
-                <img className="w-full" src="./src/assets/icons/hide.png" alt="" />
-              ) : (
-                <img className="w-full" src="./src/assets/icons/show.png" alt="" />
-              )}
+              <img
+                className="w-full"
+                src={isVisible ? hide : view}
+                alt="password show option"
+              />
             </button>
           </div>
 

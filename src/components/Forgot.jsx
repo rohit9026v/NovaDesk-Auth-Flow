@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import z, { optional } from "zod";
 import { useNavigate } from "react-router-dom";
+import useLocal from "../hooks/useLocal";
 
 const forgotSchema = z.object({
   email: z
@@ -14,6 +15,7 @@ const forgotSchema = z.object({
 
 const Forgot = () => {
   const navigate = useNavigate();
+  const { getLocal } = useLocal();
 
   const {
     register,
@@ -23,8 +25,13 @@ const Forgot = () => {
     resolver: zodResolver(forgotSchema),
   });
 
-  const onSubmit = (data) => {
-    console.log(data);
+  const onSubmit = ({email}) => {
+    const usersArr = getLocal("novadesk_users") || [];
+    const existed = usersArr.find((item) => item.email === email);
+    if (existed) {
+      navigate("/reset");
+    } else {
+    }
   };
 
   return (
@@ -33,7 +40,9 @@ const Forgot = () => {
         <div>
           <button
             type="button"
-            onClick={() => {navigate(-1)}}
+            onClick={() => {
+              navigate(-1);
+            }}
             className="flex items-center font-semibold cursor-pointer"
           >
             <img className="w-5" src="./src/assets/icons/arrow.png" alt="" />

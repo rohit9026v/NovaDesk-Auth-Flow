@@ -1,17 +1,14 @@
 import React from "react";
 
 const useLocal = () => {
-
-  const setLocal = ({name,email, password}) => {
-    JSON.stringify(localStorage.setItem({
-      name,  
-      email,
-      password,
-    }));
+  const setLocal = (key, { userName, email, password }) => {
+    const usersArr = getLocal(key) || [];
+    usersArr.push({ userName, email, password, id: Date.now() });
+    localStorage.setItem(key, JSON.stringify(usersArr));
   };
 
-  const getLocal = ({email,password}) => {
-    JSON.parse(localStorage.getItem());
+  const getLocal = (key) => {
+    return JSON.parse(localStorage.getItem(key));
   };
 
   return { setLocal, getLocal };
