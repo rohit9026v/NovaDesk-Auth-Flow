@@ -24,11 +24,22 @@ const useAuthAction = () => {
     }
   };
 
-  const signUP = ({ name, email, password }) => {};
+  const signUp = ({ name, email, password }) => {
+    const usersArr = getLocal("novadesk_users") || [];
+    const existingUser = usersArr.some((item) => item.email === email);
+
+    if (existingUser) {
+      alert("user already registered");
+      return false;
+    }
+
+    setLocal("novadesk_users", { name, email, password });
+    return true
+  };
 
   const forgotPass = () => {};
 
-  return { login, signUP, forgotPass };
+  return { login, signUp, forgotPass };
 };
 
 export default useAuthAction;

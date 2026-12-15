@@ -3,9 +3,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Link, useNavigate } from "react-router-dom";
-import useLocal from "../hooks/useLocal";
 import view from "../assets/icons/view.png";
 import hide from "../assets/icons/hide.png";
+import useAuthAction from "../hooks/useAuthAction";
 
 const signUpSchema = z
   .object({
@@ -28,9 +28,9 @@ const signUpSchema = z
   });
 
 const SignUp = () => {
-  const { setLocal, getLocal } = useLocal();
   const [isVisible, setIsVisible] = useState(false);
   const [isConfirmVisible, setIsConfirmVisible] = useState(false);
+  const { signUp } = useAuthAction();
 
   const navigate = useNavigate();
 
@@ -49,15 +49,10 @@ const SignUp = () => {
   });
 
   const onSubmit = (data) => {
-    const usersArr = getLocal("novadesk_users") || [];
-    const existingUser = usersArr.some((item) => item.email === data.email);
-    if (existingUser) {
-      alert("user already registered");
-    } else {
-      setLocal("novadesk_users", data);
+    if (signUp(data)) {
+      reset();
+      navigate("/");
     }
-    reset();
-    navigate("/");
   };
 
   return (
@@ -218,20 +213,22 @@ const SignUp = () => {
         </div>
       </form>
       <p className="text-xs text-gray-600">
-        By Creating an account, you agree to our
+        By Creating an account, you agree to our{" "}
         <Link
           target="_blank"
           to="/terms&services"
           className="text-blue-900 font-semibold cursor-pointer"
         >
-          Terms of Services
-        </Link>
-        and
+          {" "}
+          Terms of Services{" "}
+        </Link>{" "}
+        and{" "}
         <Link
           target="_blank"
           to="/privacyPolicy"
           className="text-blue-900 font-semibold cursor-pointer"
         >
+          {" "}
           Privacy Policy
         </Link>
       </p>

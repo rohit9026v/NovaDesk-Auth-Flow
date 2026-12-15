@@ -10,6 +10,7 @@ import Passreset from "./components/Passreset";
 import SocialLogin from "./components/SocialLogin";
 import TermOfServices from "./components/TermOfServices";
 import PrivacyPolicy from "./components/PrivacyPolicy";
+import PrivateRoute from "./components/PrivateRoute";
 
 const App = () => {
   return (
@@ -21,7 +22,9 @@ const App = () => {
           <Route path="forgot" element={<Forgot />} />
           <Route path="reset" element={<Passreset />} />
         </Route>
-        <Route path="/loggedIn" element={<LoggedIn />} />
+        <Route element={<PrivateRoute />}>
+          <Route path="/loggedIn" element={<LoggedIn />} />
+        </Route>
         <Route path="*" element={<NotFound />} />
         <Route path="/socialLogin" element={<SocialLogin />} />
         <Route path="/terms&services" element={<TermOfServices />} />
