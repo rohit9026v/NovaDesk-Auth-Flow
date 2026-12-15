@@ -12,6 +12,8 @@ const SocialLogin = () => {
   const navigate = useNavigate();
   const { state } = useLocation() || {};
   const from = state?.from;
+  const type = state?.type;
+
 
   return (
     <div
@@ -26,13 +28,13 @@ const SocialLogin = () => {
 
         <div className="border border-gray-300 rounded-xl flex flex-col flex-1 justify-between items-center p-4">
           <div className="flex items-center gap-2">
-            <h2 className="text-xl font-semibold">Sign in with</h2>
+            <h2 className="text-xl font-semibold">Sign <span>{type === "logIn" ? "in" : "up" }</span> with</h2>
             <img
               className="border border-gray-400 rounded-full p-1 h-8  flex w-8"
               src={
-                from === "googleLogin"
+                from === "google"
                   ? google
-                  : from === "facebookLogin"
+                  : from === "facebook"
                     ? facebook
                     : github
               }

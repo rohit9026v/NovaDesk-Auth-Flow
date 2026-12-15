@@ -20,7 +20,6 @@ const loginSchema = z.object({
 
 const Login = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const { getLocal } = useLocal();
   const { login } = useAuthAction();
   const navigate = useNavigate();
 
@@ -136,7 +135,8 @@ const Login = () => {
             onClick={() => {
               navigate("/socialLogin", {
                 state: {
-                  from: "googleLogin",
+                  from: "google",
+                  type: "logIn",
                 },
               });
             }}
@@ -149,7 +149,8 @@ const Login = () => {
             onClick={() => {
               navigate("/socialLogin", {
                 state: {
-                  from: "facebookLogin",
+                  from: "facebook",
+                  type: "logIn",
                 },
               });
             }}
@@ -162,7 +163,8 @@ const Login = () => {
             onClick={() => {
               navigate("/socialLogin", {
                 state: {
-                  from: "githubLogin",
+                  from: "github",
+                  type: "logIn",
                 },
               });
             }}

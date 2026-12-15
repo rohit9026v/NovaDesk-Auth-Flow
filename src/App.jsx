@@ -8,6 +8,7 @@ import NotFound from "./components/NotFound";
 import LoggedIn from "./components/LoggedIn";
 import Passreset from "./components/Passreset";
 import SocialLogin from "./components/SocialLogin";
+import TermOfServices from "./components/TermOfServices";
 
 const App = () => {
   return (
@@ -21,7 +22,8 @@ const App = () => {
         </Route>
         <Route path="/loggedIn" element={<LoggedIn />} />
         <Route path="*" element={<NotFound />} />
-        <Route path="socialLogin" element={<SocialLogin />} />
+        <Route path="/socialLogin" element={<SocialLogin />} />
+        <Route path="/terms&services" element={<TermOfServices />} />
       </Routes>
     </>
   );

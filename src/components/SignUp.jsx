@@ -168,6 +168,14 @@ const SignUp = () => {
         <div className="flex flex-col items-center gap-y-2">
           <button
             type="button"
+            onClick={() => {
+              navigate("/socialLogin", {
+                state: {
+                  from: "google",
+                  type: "signUp",
+                },
+              });
+            }}
             className="border border-gray-400 text-xs text-gray-600 w-84 rounded-lg flex items-center justify-center font-semibold p-1 gap-2 cursor-pointer transition ease-in-out active:scale-95 duration-300"
           >
             <img className=" w-5" src="./src/assets/icons/google.png" alt="" />
@@ -175,6 +183,14 @@ const SignUp = () => {
           </button>
           <button
             type="button"
+            onClick={() => {
+              navigate("/socialLogin", {
+                state: {
+                  from: "facebook",
+                  type: "signUp",
+                },
+              });
+            }}
             className="border border-gray-400 text-xs text-gray-600 w-84 rounded-lg flex items-center justify-center font-semibold p-1 gap-2 cursor-pointer transition ease-in-out active:scale-95 duration-300"
           >
             <img
@@ -186,6 +202,14 @@ const SignUp = () => {
           </button>
           <button
             type="button"
+            onClick={() => {
+              navigate("/socialLogin", {
+                state: {
+                  from: "github",
+                  type: "signUp",
+                },
+              });
+            }}
             className="border border-gray-400 text-xs text-gray-600 w-84 rounded-lg flex items-center justify-center font-semibold p-1 gap-2 cursor-pointer transition ease-in-out active:scale-95 duration-200"
           >
             <img className=" w-5" src="./src/assets/icons/github.png" alt="" />
@@ -194,11 +218,15 @@ const SignUp = () => {
         </div>
       </form>
       <p className="text-xs text-gray-600">
-        By Creating an account, you agree to our{" "}
-        <a className="text-blue-900 font-semibold cursor-pointer">
+        By Creating an account, you agree to our
+        <Link
+          target="_blank"
+          to="/terms&services"
+          className="text-blue-900 font-semibold cursor-pointer"
+        >
           Terms of Services
-        </a>{" "}
-        and{" "}
+        </Link>
+        and
         <a className="text-blue-900 font-semibold cursor-pointer">
           Privacy Policy
         </a>
