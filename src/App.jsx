@@ -7,6 +7,7 @@ import Forgot from "./components/Forgot";
 import NotFound from "./components/NotFound";
 import LoggedIn from "./components/LoggedIn";
 import Passreset from "./components/Passreset";
+import SocialLogin from "./components/SocialLogin";
 
 const App = () => {
   return (
@@ -20,6 +21,7 @@ const App = () => {
         </Route>
         <Route path="/loggedIn" element={<LoggedIn />} />
         <Route path="*" element={<NotFound />} />
+        <Route path="socialLogin" element={<SocialLogin />} />
       </Routes>
     </>
   );

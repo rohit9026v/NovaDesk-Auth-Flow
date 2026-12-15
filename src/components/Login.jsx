@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import { Link} from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import z, { optional } from "zod";
 import view from "../assets/icons/view.png";
 import hide from "../assets/icons/hide.png";
@@ -21,7 +21,8 @@ const loginSchema = z.object({
 const Login = () => {
   const [isVisible, setIsVisible] = useState(false);
   const { getLocal } = useLocal();
-  const {login} = useAuthAction();
+  const { login } = useAuthAction();
+  const navigate = useNavigate();
 
   const {
     register,
@@ -32,7 +33,7 @@ const Login = () => {
   });
 
   const onSubmit = (data) => {
-    login(data)
+    login(data);
   };
 
   return (
@@ -133,7 +134,11 @@ const Login = () => {
             type="button"
             className="border border-gray-400 rounded-full p-1 w-10 flex cursor-pointer transition ease-in-out active:scale-95 duration-200"
             onClick={() => {
-              console.log("google");
+              navigate("/socialLogin", {
+                state: {
+                  from: "googleLogin",
+                },
+              });
             }}
           >
             <img src="./src/assets/icons/google.png" alt="" />
@@ -142,7 +147,11 @@ const Login = () => {
             type="button"
             className="border border-gray-400 rounded-full p-1 w-10 flex cursor-pointer transition ease-in-out active:scale-95 duration-200"
             onClick={() => {
-              console.log("facebook");
+              navigate("/socialLogin", {
+                state: {
+                  from: "facebookLogin",
+                },
+              });
             }}
           >
             <img src="./src/assets/icons/facebook.png" alt="" />
@@ -151,7 +160,11 @@ const Login = () => {
             type="button"
             className="border border-gray-400 rounded-full p-1 h-10 w-10 flex cursor-pointer transition ease-in-out active:scale-95 duration-200"
             onClick={() => {
-              console.log("git");
+              navigate("/socialLogin", {
+                state: {
+                  from: "githubLogin",
+                },
+              });
             }}
           >
             <img src="./src/assets/icons/github.png" alt="" />

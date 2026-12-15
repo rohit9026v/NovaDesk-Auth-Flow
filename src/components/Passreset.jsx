@@ -68,7 +68,7 @@ const Forgot = () => {
             <input
               type="text"
               {...register("otp")}
-              id="email"
+              id="otp"
               placeholder="Please enter your otp"
               className="rounded-lg w-96 border-gray-300 border bg-gray-100 p-2 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
             />

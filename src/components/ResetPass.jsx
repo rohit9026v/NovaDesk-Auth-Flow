@@ -1,7 +1,24 @@
 import React from "react";
 import { email } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import z, { optional } from "zod";
+import { useNavigate } from "react-router-dom";
+
+const ResetPassSchema = z.object({
+  otp: z.email().trim(),
+});
 
 const ResetPass = ({ email }) => {
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(ResetPassSchema),
+  });
+
   return (
     <div className="flex justify-center py-10 text-lg ">
       <div className="flex flex-col gap-16">

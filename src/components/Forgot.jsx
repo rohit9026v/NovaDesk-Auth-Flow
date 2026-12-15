@@ -20,17 +20,22 @@ const Forgot = () => {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(forgotSchema),
   });
 
-  const onSubmit = ({email}) => {
+  const onSubmit = ({ email }) => {
     const usersArr = getLocal("novadesk_users") || [];
     const existed = usersArr.find((item) => item.email === email);
     if (existed) {
       navigate("/reset");
     } else {
+      setError("email", {
+        type: "manual",
+        message: "Email is not registered",
+      });
     }
   };
 
