@@ -227,9 +227,13 @@ const SignUp = () => {
           Terms of Services
         </Link>
         and
-        <a className="text-blue-900 font-semibold cursor-pointer">
+        <Link
+          target="_blank"
+          to="/privacyPolicy"
+          className="text-blue-900 font-semibold cursor-pointer"
+        >
           Privacy Policy
-        </a>
+        </Link>
       </p>
     </div>
   );
