@@ -1,10 +1,11 @@
 import React from "react";
+import correct from "../assets/icons/correct.png"
 
 const Signed_up = ({ name, email }) => {
   return (
     <div className="flex flex-col gap-10 items-center justify-center">
       <div className="flex flex-col gap-4">
-        <img className="w-10" src="./src/assets/icons/correct.png" alt="ds" />
+        <img className="w-10" src={correct} alt="ds" />
         <h1 className="text-2xl">
           <span className="font-bold">Welcome to NovaDesk,</span> {name}! We've sent a <br /> confirmation link to {email}
           .

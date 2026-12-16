@@ -1,4 +1,11 @@
 import React from "react";
+import thunder from "../assets/icons/thunder.png"
+import correct from "../assets/icons/correct.png"
+import user1 from "../assets/icons/user1.avif"
+import user2 from "../assets/icons/user2.avif"
+import user3 from "../assets/icons/user3.jpeg"
+import user4 from "../assets/icons/user4.avif"
+import rating from "../assets/icons/rating.png"
 
 const Branding = () => {
   return (
@@ -6,7 +13,7 @@ const Branding = () => {
       <div className="flex items-center gap-2 mb-16">
         <img
           className="border rounded-xl p-1 bg-gray-800 h-7"
-          src="./src/assets/icons/thunder.png"
+          src={thunder}
           alt="logo"
         />
         <h3>NovaDesk</h3>
@@ -27,7 +34,7 @@ const Branding = () => {
               {" "}
               <img
                 className="w-6"
-                src="./src/assets/icons/correct.png"
+                src={correct}
                 alt=""
               />{" "}
               Access to all AI models
@@ -36,7 +43,7 @@ const Branding = () => {
               {" "}
               <img
                 className="w-6"
-                src="./src/assets/icons/correct.png"
+                src={correct}
                 alt=""
               />{" "}
               Unlimited Projects
@@ -45,7 +52,7 @@ const Branding = () => {
               {" "}
               <img
                 className="w-6"
-                src="./src/assets/icons/correct.png"
+                src={correct}
                 alt=""
               />{" "}
               Team collaboration features
@@ -54,7 +61,7 @@ const Branding = () => {
               {" "}
               <img
                 className="w-6"
-                src="./src/assets/icons/correct.png"
+                src={correct}
                 alt=""
               />
               24/7 priority support
@@ -66,22 +73,22 @@ const Branding = () => {
           <div className="flex -space-x-2">
             <img
               className="rounded-full h-9 w-9 object-cover border-2 border-blue-950 "
-              src="./src/assets/icons/user1.avif"
+              src={user1}
               alt=""
             />
             <img
               className="rounded-full h-9 object-cover border-2 w-9 border-blue-950 "
-              src="./src/assets/icons/user2.avif"
+              src={user2}
               alt=""
             />
             <img
               className="rounded-full h-9 object-cover border-2 w-9 border-blue-950 "
-              src="./src/assets/icons/user3.jpeg"
+              src={user3}
               alt=""
             />
             <img
               className="rounded-full h-9 object-cover border-2 w-9 border-blue-950 "
-              src="./src/assets/icons/user4.avif"
+              src={user4}
               alt=""
             />
           </div>
@@ -90,7 +97,7 @@ const Branding = () => {
             <div>
               <img
                 className="w-28 bg-transparent"
-                src="./src/assets/icons/rating.png"
+                src={rating}
                 alt=""
               />
             </div>

@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import z, { optional } from "zod";
 import { useNavigate } from "react-router-dom";
 import useLocal from "../hooks/useLocal";
+import arrow from "../assets/icons/arrow.png"
 
 const forgotSchema = z.object({
   email: z
@@ -50,7 +51,7 @@ const Forgot = () => {
             }}
             className="flex items-center font-semibold cursor-pointer"
           >
-            <img className="w-5" src="./src/assets/icons/arrow.png" alt="" />
+            <img className="w-5" src={arrow} alt="" />
             Back to log in
           </button>
         </div>

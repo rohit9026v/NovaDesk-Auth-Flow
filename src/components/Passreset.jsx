@@ -3,6 +3,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import z, { optional } from "zod";
 import { useNavigate } from "react-router-dom";
+import arrow from "../assets/icons/arrow.png"
+import key from "../assets/icons/key.png"
 
 const forgotSchema = z.object({
   otp: z.string().trim().min(6, "Otp must be six digit long").max(8),
@@ -38,7 +40,7 @@ const Forgot = () => {
             }}
             className="flex items-center font-semibold cursor-pointer"
           >
-            <img className="w-5" src="./src/assets/icons/arrow.png" alt="" />
+            <img className="w-5" src={arrow} alt="" />
             Back
           </button>
         </div>
@@ -46,7 +48,7 @@ const Forgot = () => {
         <div className="flex flex-col gap-2">
           <img
             className="bg-[#534CE8] w-12 p-2 rounded-2xl"
-            src="./src/assets/icons/key.png"
+            src={key}
             alt=""
           />
           <h1 className="font-bold text-3xl">Forgot password?</h1>

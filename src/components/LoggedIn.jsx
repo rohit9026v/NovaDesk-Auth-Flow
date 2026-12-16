@@ -2,6 +2,19 @@ import React from "react";
 import useAuth from "../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import useLocal from "../hooks/useLocal";
+import bg from "../assets/icons/bg.png"
+import doc from "../assets/icons/doc.png"
+import thunder from "../assets/icons/thunder.png"
+import correct from "../assets/icons/correct.png"
+import user from "../assets/icons/user.png"
+import email from "../assets/icons/email.png"
+import multiuser from "../assets/icons/multiuser.png"
+import tick from "../assets/icons/tick.png"
+import logout from "../assets/icons/logout.png"
+import play from "../assets/icons/play.png"
+import lock from "../assets/icons/lock.png"
+import sheild from "../assets/icons/sheild.png"
+
 
 const LoggedIn = () => {
   const { user, setUser } = useAuth();
@@ -14,7 +27,7 @@ const LoggedIn = () => {
         <div className="flex gap-2 items-center">
           <img
             className="border rounded-xl p-1 bg-gray-800 h-7"
-            src="./src/assets/icons/thunder.png"
+            src={thunder}
             alt="logo"
           />
           <h3 className="font-bold text-xl">NovaDesk</h3>
@@ -41,14 +54,14 @@ const LoggedIn = () => {
         <div className="h-72 overflow-hidden ">
           <img
             className="w-full h-full object-cover"
-            src="./src/assets/icons/bg.png"
+            src={bg}
             alt=""
           />
         </div>
 
         <div className="flex flex-col items-center -mt-55 z-10 text-white gap-8">
           <div className="rounded-2xl bg-emerald-100 p-1 px-4 flex items-center justify-center gap-1">
-            <img className="w-6" src="./src/assets/icons/correct.png" alt="" />
+            <img className="w-6" src={correct} alt="" />
             <p className="text-emerald-700">Active Session</p>
           </div>
 
@@ -72,7 +85,7 @@ const LoggedIn = () => {
                   <div className="flex items-center gap-2">
                     <img
                       className="w-6"
-                      src="./src/assets/icons/user.png"
+                      src={user}
                       alt=""
                     />
                     <h3>Account Name:</h3>
@@ -86,7 +99,7 @@ const LoggedIn = () => {
                   <div className="flex items-center gap-2">
                     <img
                       className="w-6"
-                      src="./src/assets/icons/email.png"
+                      src={email}
                       alt=""
                     />
                     <h3>Email:</h3>
@@ -100,7 +113,7 @@ const LoggedIn = () => {
                   <div className="flex items-center gap-2">
                     <img
                       className="w-6"
-                      src="./src/assets/icons/doc.png"
+                      src={doc}
                       alt=""
                     />
                     <h3>Workspace Plan:</h3>
@@ -114,7 +127,7 @@ const LoggedIn = () => {
                   <div className="flex items-center gap-2">
                     <img
                       className="w-6"
-                      src="./src/assets/icons/multiuser.png"
+                      src={multiuser}
                       alt=""
                     />
                     <h3>Role:</h3>
@@ -142,7 +155,7 @@ const LoggedIn = () => {
                     </p>
                     <img
                       className="h-7"
-                      src="./src/assets/icons/tick.png"
+                      src={tick}
                       alt=""
                     />
                   </div>
@@ -158,7 +171,7 @@ const LoggedIn = () => {
                     </p>
                     <img
                       className="h-7"
-                      src="./src/assets/icons/sheild.png"
+                      src={sheild}
                       alt=""
                     />
                   </div>
@@ -174,7 +187,7 @@ const LoggedIn = () => {
                     </p>
                     <img
                       className="h-7"
-                      src="./src/assets/icons/lock.png"
+                      src={lock}
                       alt=""
                     />
                   </div>
@@ -190,7 +203,7 @@ const LoggedIn = () => {
                     </p>
                     <img
                       className="h-7"
-                      src="./src/assets/icons/play.png"
+                      src={play}
                       alt=""
                     />
                   </div>
@@ -212,7 +225,7 @@ const LoggedIn = () => {
               Log out of NovaDesk
               <img
                 className="h-6 invert "
-                src="./src/assets/icons/logout.png"
+                src={logout}
                 alt=""
               />
             </button>

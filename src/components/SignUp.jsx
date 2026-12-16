@@ -6,6 +6,9 @@ import { Link, useNavigate } from "react-router-dom";
 import view from "../assets/icons/view.png";
 import hide from "../assets/icons/hide.png";
 import useAuthAction from "../hooks/useAuthAction";
+import google from "../assets/icons/google.png"
+import facebook from "../assets/icons/facebook.png"
+import github from "../assets/icons/github.png"
 
 const signUpSchema = z
   .object({
@@ -173,7 +176,7 @@ const SignUp = () => {
             }}
             className="border border-gray-400 text-xs text-gray-600 w-84 rounded-lg flex items-center justify-center font-semibold p-1 gap-2 cursor-pointer transition ease-in-out active:scale-95 duration-300"
           >
-            <img className=" w-5" src="./src/assets/icons/google.png" alt="" />
+            <img className=" w-5" src={google} alt="" />
             Continue with Google
           </button>
           <button
@@ -190,7 +193,7 @@ const SignUp = () => {
           >
             <img
               className=" w-5"
-              src="./src/assets/icons/facebook.png"
+              src={facebook}
               alt=""
             />
             Continue with Facebook
@@ -207,7 +210,7 @@ const SignUp = () => {
             }}
             className="border border-gray-400 text-xs text-gray-600 w-84 rounded-lg flex items-center justify-center font-semibold p-1 gap-2 cursor-pointer transition ease-in-out active:scale-95 duration-200"
           >
-            <img className=" w-5" src="./src/assets/icons/github.png" alt="" />
+            <img className=" w-5" src={github} alt="" />
             Continue with GitHub
           </button>
         </div>

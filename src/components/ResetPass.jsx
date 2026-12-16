@@ -4,6 +4,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import z, { optional } from "zod";
 import { useNavigate } from "react-router-dom";
+import arrow from "../assets/icons/arrow.png"
+import correct from "../assets/icons/correct.png"
 
 const ResetPassSchema = z.object({
   otp: z.email().trim(),
@@ -26,7 +28,7 @@ const ResetPass = ({ email }) => {
           <a className="flex cursor-pointer items-center text-base " href="">
             {" "}
             <img
-              src="./src/assets/icons/arrow.png"
+              src={arrow}
               alt=""
               className="w-5"
             />{" "}
@@ -35,7 +37,7 @@ const ResetPass = ({ email }) => {
         </div>
         <div className="flex flex-col gap-8">
           <div className="text-lg">
-            <img src="./src/assets/icons/correct.png" alt="" />
+            <img src={correct} alt="" />
             <h1 className="text-3xl font-bold">Check your email</h1>
             <p>
               We've sent a password reset link to <br />{" "}

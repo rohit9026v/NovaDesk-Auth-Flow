@@ -7,6 +7,9 @@ import view from "../assets/icons/view.png";
 import hide from "../assets/icons/hide.png";
 import useLocal from "../hooks/useLocal";
 import useAuthAction from "../hooks/useAuthAction";
+import google from "../assets/icons/google.png"
+import facebook from "../assets/icons/facebook.png"
+import github from "../assets/icons/github.png"
 
 const loginSchema = z.object({
   email: z
@@ -141,7 +144,7 @@ const Login = () => {
               });
             }}
           >
-            <img src="./src/assets/icons/google.png" alt="" />
+            <img src={google} alt="" />
           </button>
           <button
             type="button"
@@ -155,7 +158,7 @@ const Login = () => {
               });
             }}
           >
-            <img src="./src/assets/icons/facebook.png" alt="" />
+            <img src={facebook} alt="" />
           </button>
           <button
             type="button"
@@ -169,7 +172,7 @@ const Login = () => {
               });
             }}
           >
-            <img src="./src/assets/icons/github.png" alt="" />
+            <img src={github} alt="" />
           </button>
         </div>
       </form>
