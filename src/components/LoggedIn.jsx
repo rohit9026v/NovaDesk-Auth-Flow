@@ -1,10 +1,12 @@
 import React from "react";
 import useAuth from "../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
+import useLocal from "../hooks/useLocal";
 
 const LoggedIn = () => {
   const { user, setUser } = useAuth();
   const navigate = useNavigate();
+  const { clearLocal } = useLocal();
 
   return (
     <div className="flex flex-col w-screen min-h-screen">
@@ -24,7 +26,8 @@ const LoggedIn = () => {
           <button
             type="button"
             onClick={() => {
-              setUser({});
+              setUser(null);
+              clearLocal("savedUser");
               navigate("/");
             }}
             className="rounded-xl border text-[#FFFFFF] border-white py-0.5 px-3 cursor-pointer active:scale-95 transition duration-200 ease-in-out"
@@ -200,7 +203,8 @@ const LoggedIn = () => {
             <button
               type="button"
               onClick={() => {
-                setUser({});
+                setUser(null);
+                clearLocal("savedUser");
                 navigate("/");
               }}
               className="flex gap-1 items-center bg-[#5246E5] p-4 rounded-2xl text-lg cursor-pointer transition ease-in-out duration-200 hover:bg-[#4338CA] active:scale-95 font-semibold"

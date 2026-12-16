@@ -11,20 +11,25 @@ import SocialLogin from "./components/SocialLogin";
 import TermOfServices from "./components/TermOfServices";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import PrivateRoute from "./components/PrivateRoute";
+import GuestRoute from "./components/GuestRoute";
 
 const App = () => {
   return (
     <>
       <Routes>
-        <Route path="/" element={<Home />}>
-          <Route index element={<Login />} />
-          <Route path="signup" element={<SignUp />} />
-          <Route path="forgot" element={<Forgot />} />
-          <Route path="reset" element={<Passreset />} />
+        <Route element={<GuestRoute />}>
+          <Route path="/" element={<Home />}>
+            <Route index element={<Login />} />
+            <Route path="signup" element={<SignUp />} />
+            <Route path="forgot" element={<Forgot />} />
+            <Route path="reset" element={<Passreset />} />
+          </Route>
         </Route>
+
         <Route element={<PrivateRoute />}>
           <Route path="/loggedIn" element={<LoggedIn />} />
         </Route>
+
         <Route path="*" element={<NotFound />} />
         <Route path="/socialLogin" element={<SocialLogin />} />
         <Route path="/terms&services" element={<TermOfServices />} />

@@ -8,7 +8,7 @@ const useAuthAction = () => {
   const { setLocal, getLocal } = useLocal();
   const navigate = useNavigate();
 
-  const login = ({ email, password }) => {
+  const login = ({ email, password, rememberMe }) => {
     const usersArr = getLocal("novadesk_users") || [];
     const existed = usersArr.find(
       (item) => item.email === email && item.password === password,
@@ -18,13 +18,21 @@ const useAuthAction = () => {
         userName: existed.userName,
         email: existed.email,
       });
+
+      if (rememberMe) {
+        setLocal("savedUser", {
+          userName: existed.userName,
+          email: existed.email,
+          password: existed.password,
+        });
+      }
       navigate("/loggedIn");
     } else {
       alert("Kindly verify your credentials!");
     }
   };
 
-  const signUp = ({ name, email, password }) => {
+  const signUp = ({ userName, email, password }) => {
     const usersArr = getLocal("novadesk_users") || [];
     const existingUser = usersArr.some((item) => item.email === email);
 
@@ -33,8 +41,9 @@ const useAuthAction = () => {
       return false;
     }
 
-    setLocal("novadesk_users", { name, email, password });
-    return true
+    usersArr.push({ userName, email, password });
+    setLocal("novadesk_users", usersArr);
+    return true;
   };
 
   const forgotPass = () => {};
