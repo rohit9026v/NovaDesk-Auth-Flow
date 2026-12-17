@@ -59,7 +59,7 @@ const SignUp = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center p-4 lg:p-8 gap-8 text-sm lg:text-base 2xl:text-lg">
+    <div className="flex min-h-screen flex-col items-center p-4 lg:p-4 gap-6 text-sm lg:text-base 2xl:text-lg">
       <div className="flex w-full flex-col px-4 lg:px-16 2xl:px-24">
         <h1 className="text-xl lg:text-3xl 2xl:text-4xl font-semibold">
           Create an account
@@ -79,7 +79,7 @@ const SignUp = () => {
         <div className="flex flex-col gap-1">
           <label htmlFor="userName" className="font-semibold ">Full Name</label>
           <input
-            className="rounded-lg w-full border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
+            className="rounded-lg w-full border-gray-300 border bg-gray-100 p-2 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
             id="userName"
             placeholder="John Doe"
             {...register("userName")}
@@ -92,7 +92,7 @@ const SignUp = () => {
         <div className="flex flex-col gap-1">
           <label htmlFor="email" className="font-semibold ">Email address</label>
           <input
-            className="rounded-lg w-full border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
+            className="rounded-lg w-full border-gray-300 border bg-gray-100 p-2 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
             id="email"
             placeholder="john@example.com"
             {...register("email")}
@@ -104,7 +104,7 @@ const SignUp = () => {
 
         <div className="flex flex-col gap-1">
           <label htmlFor="password" className="font-semibold ">Password</label>
-          <div className="flex rounded-lg w-full border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out">
+          <div className="flex rounded-lg w-full border-gray-300 border bg-gray-100 p-2 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out">
             <input
               type={isVisible ? "text" : "password"}
               id="password"
@@ -127,7 +127,7 @@ const SignUp = () => {
 
         <div className="flex flex-col gap-1">
           <label htmlFor="confirmPass" className="font-semibold ">Confirm Password</label>
-          <div className=" flex rounded-lg w-full border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out">
+          <div className=" flex rounded-lg w-full border-gray-300 border bg-gray-100 p-2 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out">
             <input
               className="flex-1 outline-none"
               type={isConfirmVisible ? "text" : "password"}
@@ -165,7 +165,7 @@ const SignUp = () => {
           <div className="border-t flex-1 border-gray-200"></div>
         </div>
 
-        <div className="flex flex-col items-center gap-y-2 lg:gap-y-4 2xl:gap-y-5">
+        <div className="flex flex-col items-center gap-y-2 lg:gap-y-4 2xl:gap-y-5 px-6 lg:px-12">
           <button
             type="button"
             onClick={() => {
@@ -176,7 +176,7 @@ const SignUp = () => {
                 },
               });
             }}
-            className="border border-gray-400 text-xs text-gray-600 w-84 rounded-lg flex items-center justify-center font-semibold p-1 gap-2 cursor-pointer transition ease-in-out active:scale-95 duration-300"
+            className="border border-gray-400 text-xs text-gray-600 w-full rounded-lg flex items-center justify-center font-semibold p-2 gap-2 cursor-pointer transition ease-in-out active:scale-95 duration-300"
           >
             <img className=" w-5" src={google} alt="" />
             Continue with Google
@@ -191,7 +191,7 @@ const SignUp = () => {
                 },
               });
             }}
-            className="border border-gray-400 text-xs text-gray-600 w-84 rounded-lg flex items-center justify-center font-semibold p-1 gap-2 cursor-pointer transition ease-in-out active:scale-95 duration-300"
+            className="border border-gray-400 text-xs text-gray-600 w-full rounded-lg flex items-center justify-center font-semibold p-2 gap-2 cursor-pointer transition ease-in-out active:scale-95 duration-300"
           >
             <img className=" w-5" src={facebook} alt="" />
             Continue with Facebook
@@ -206,7 +206,7 @@ const SignUp = () => {
                 },
               });
             }}
-            className="border border-gray-400 text-xs text-gray-600 w-84 rounded-lg flex items-center justify-center font-semibold p-1 gap-2 cursor-pointer transition ease-in-out active:scale-95 duration-200"
+            className="border border-gray-400 text-xs text-gray-600 w-full rounded-lg flex items-center justify-center font-semibold p-2 gap-2 cursor-pointer transition ease-in-out active:scale-95 duration-200"
           >
             <img className=" w-5" src={github} alt="" />
             Continue with GitHub
