@@ -165,7 +165,7 @@ const SignUp = () => {
           <div className="border-t flex-1 border-gray-200"></div>
         </div>
 
-        <div className="flex flex-col items-center gap-y-2 lg:gap-y-4 2xl:gap-y-5 px-6 lg:px-12">
+        <div className="flex flex-col items-center gap-y-2 lg:gap-y-4 2xl:gap-y-5 px-4 lg:px-12">
           <button
             type="button"
             onClick={() => {
