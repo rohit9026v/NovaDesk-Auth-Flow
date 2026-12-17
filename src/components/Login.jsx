@@ -41,7 +41,7 @@ const Login = () => {
   return (
     <div className="flex min-h-screen flex-col items-center p-4 lg:p-8 2xl:p-10 gap-8 text-sm lg:text-base 2xl:text-lg">
 
-      <div className="flex flex-col bg-green-400  lg:bg-blue-400 2xl:bg-amber-700">
+      <div className="flex flex-col">
         <h1 className="text-xl lg:text-3xl 2xl:text-4xl font-semibold">Welcome back</h1>
         <div className="flex gap-1  xl:bg-amber-200 font-normal">
           <p className="text-gray-500 ">Don't have an account?</p>
@@ -54,7 +54,7 @@ const Login = () => {
       <form
         action=""
         onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col flex-1 w-full bg-green-400 py-10 px-8 lg:px-16 2xl:px-24 gap-2 "
+        className="flex flex-col w-full py-10 px-4 lg:px-16 2xl:px-24 gap-2 "
       >
         <div className="flex flex-col gap-8  2xl:gap-12">
           <div className="flex flex-col gap-1">
