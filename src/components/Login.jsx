@@ -39,11 +39,11 @@ const Login = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center p-4 lg:p-8 2xl:p-10 gap-8 text-sm lg:text-base 2xl:text-lg">
+    <div className="flex min-h-screen flex-col items-center p-4 lg:p-8 2xl:p-10 gap-8 ">
 
       <div className="flex flex-col">
         <h1 className="text-xl lg:text-3xl 2xl:text-4xl font-semibold">Welcome back</h1>
-        <div className="flex gap-1  xl:bg-amber-200 font-normal">
+        <div className="flex gap-1  font-normal">
           <p className="text-gray-500 ">Don't have an account?</p>
           <Link to="/signup" className="text-blue-900 font-bold">
             Sign up

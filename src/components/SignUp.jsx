@@ -6,9 +6,9 @@ import { Link, useNavigate } from "react-router-dom";
 import view from "../assets/icons/view.png";
 import hide from "../assets/icons/hide.png";
 import useAuthAction from "../hooks/useAuthAction";
-import google from "../assets/icons/google.png"
-import facebook from "../assets/icons/facebook.png"
-import github from "../assets/icons/github.png"
+import google from "../assets/icons/google.png";
+import facebook from "../assets/icons/facebook.png";
+import github from "../assets/icons/github.png";
 
 const signUpSchema = z
   .object({
@@ -59,9 +59,11 @@ const SignUp = () => {
   };
 
   return (
-    <div className="flex flex-col py-8 items-center gap-7">
-      <div className="w-full max-w-md flex flex-col px-8">
-        <h1 className="font-extrabold text-2xl">Create an account</h1>
+    <div className="flex min-h-screen flex-col items-center p-4 lg:p-8 gap-8 text-sm lg:text-base 2xl:text-lg">
+      <div className="flex w-full flex-col px-4 lg:px-16 2xl:px-24">
+        <h1 className="text-xl lg:text-3xl 2xl:text-4xl font-semibold">
+          Create an account
+        </h1>
         <div className="flex gap-1">
           <p className="text-gray-500 text-xs">Already have an account?</p>
           <Link to="/" className="text-blue-900 font-bold text-xs">
@@ -71,13 +73,13 @@ const SignUp = () => {
       </div>
 
       <form
-        className="flex flex-col gap-3 text-sm"
+        className="flex flex-col w-full gap-3 text-sm py-2 px-4 lg:px-16 2xl:px-24"
         onSubmit={handleSubmit(onSubmit)}
       >
         <div className="flex flex-col gap-1">
-          <label htmlFor="userName">Full Name</label>
+          <label htmlFor="userName" className="font-semibold ">Full Name</label>
           <input
-            className="rounded-lg w-96 border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
+            className="rounded-lg w-full border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
             id="userName"
             placeholder="John Doe"
             {...register("userName")}
@@ -88,9 +90,9 @@ const SignUp = () => {
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="email">Email address</label>
+          <label htmlFor="email" className="font-semibold ">Email address</label>
           <input
-            className="rounded-lg w-96 border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
+            className="rounded-lg w-full border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
             id="email"
             placeholder="john@example.com"
             {...register("email")}
@@ -101,8 +103,8 @@ const SignUp = () => {
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="password">Password</label>
-          <div className="flex rounded-lg w-96 border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out">
+          <label htmlFor="password" className="font-semibold ">Password</label>
+          <div className="flex rounded-lg w-full border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out">
             <input
               type={isVisible ? "text" : "password"}
               id="password"
@@ -124,8 +126,8 @@ const SignUp = () => {
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="confirmPass">Confirm Password</label>
-          <div className=" flex rounded-lg w-96 border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out">
+          <label htmlFor="confirmPass" className="font-semibold ">Confirm Password</label>
+          <div className=" flex rounded-lg w-full border-gray-300 border bg-gray-100 p-1 px-3 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out">
             <input
               className="flex-1 outline-none"
               type={isConfirmVisible ? "text" : "password"}
@@ -163,7 +165,7 @@ const SignUp = () => {
           <div className="border-t flex-1 border-gray-200"></div>
         </div>
 
-        <div className="flex flex-col items-center gap-y-2">
+        <div className="flex flex-col items-center gap-y-2 lg:gap-y-4 2xl:gap-y-5">
           <button
             type="button"
             onClick={() => {
@@ -191,11 +193,7 @@ const SignUp = () => {
             }}
             className="border border-gray-400 text-xs text-gray-600 w-84 rounded-lg flex items-center justify-center font-semibold p-1 gap-2 cursor-pointer transition ease-in-out active:scale-95 duration-300"
           >
-            <img
-              className=" w-5"
-              src={facebook}
-              alt=""
-            />
+            <img className=" w-5" src={facebook} alt="" />
             Continue with Facebook
           </button>
           <button
@@ -215,26 +213,28 @@ const SignUp = () => {
           </button>
         </div>
       </form>
-      <p className="text-xs text-gray-600">
-        By Creating an account, you agree to our{" "}
-        <Link
-          target="_blank"
-          to="/terms&services"
-          className="text-blue-900 font-semibold cursor-pointer"
-        >
-          {" "}
-          Terms of Services{" "}
-        </Link>{" "}
-        and{" "}
-        <Link
-          target="_blank"
-          to="/privacyPolicy"
-          className="text-blue-900 font-semibold cursor-pointer"
-        >
-          {" "}
-          Privacy Policy
-        </Link>
-      </p>
+      <div>
+        <p className="text-xs lg:text-sm 2xl:text-md text-black-600">
+          By Creating an account, you agree to our{" "}
+          <Link
+            target="_blank"
+            to="/terms&services"
+            className="text-blue-900 font-semibold cursor-pointer"
+          >
+            {" "}
+            Terms of Services{" "}
+          </Link>{" "}
+          and{" "}
+          <Link
+            target="_blank"
+            to="/privacyPolicy"
+            className="text-blue-900 font-semibold cursor-pointer"
+          >
+            {" "}
+            Privacy Policy
+          </Link>
+        </p>
+      </div>
     </div>
   );
 };
