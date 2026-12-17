@@ -30,15 +30,15 @@ const Forgot = () => {
   };
 
   return (
-    <div className="flex justify-center py-12">
-      <div className="flex flex-col gap-10">
+    <div className="flex justify-center py-8 px-8 lg:px-16 2xl:px-28 min-h-screen">
+      <div className="flex flex-col gap-12 lg:gap-18">
         <div>
           <button
             type="button"
             onClick={() => {
               navigate(-1);
             }}
-            className="flex items-center font-semibold cursor-pointer"
+            className="flex items-center font-semibold cursor-pointer text-sm lg:text-base"
           >
             <img className="w-5" src={arrow} alt="" />
             Back
@@ -47,13 +47,13 @@ const Forgot = () => {
 
         <div className="flex flex-col gap-2">
           <img
-            className="bg-[#534CE8] w-12 p-2 rounded-2xl"
+            className="bg-[#534CE8] w-10 lg:w-12 p-2 rounded-2xl"
             src={key}
             alt=""
           />
-          <h1 className="font-bold text-3xl">Forgot password?</h1>
-          <p className="text-lg">
-            No worries, we'll send you reset <br /> instructions to your
+          <h1 className="text-xl lg:text-3xl 2xl:text-4xl font-semibold">Forgot password?</h1>
+          <p className="lg:text-lg">
+            No worries, we'll send you reset instructions to your
             registered email address.
           </p>
         </div>
@@ -64,7 +64,7 @@ const Forgot = () => {
           onSubmit={handleSubmit(onSubmit)}
         >
           <div className="flex flex-col justify-start gap-4">
-            <label htmlFor="email" className="font-semibold text-lg">
+            <label htmlFor="email" className="font-semibold lg:text-lg">
               Enter Otp
             </label>
             <input
@@ -72,7 +72,7 @@ const Forgot = () => {
               {...register("otp")}
               id="otp"
               placeholder="Please enter your otp"
-              className="rounded-lg w-96 border-gray-300 border bg-gray-100 p-2 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
+              className="rounded-lg w-full border-gray-300 border bg-gray-100 p-2 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
             />
             {errors.otp && (
               <p className="text-red-500"> {errors.otp.message}</p>
@@ -81,7 +81,7 @@ const Forgot = () => {
 
           <button
             type="submit"
-            className="bg-[#534CE8] rounded-lg p-2 w-96 text-white text-lg font-semibold cursor-pointer transition ease-in-out active:scale-95 duration-300"
+            className="bg-[#534CE8] rounded-lg p-2 w-full text-white lg:text-lg font-semibold cursor-pointer transition ease-in-out active:scale-95 duration-300"
           >
             Verify Otp
           </button>
