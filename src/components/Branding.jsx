@@ -81,7 +81,7 @@ const Branding = () => {
               <img className="w-20 lg:w-36 bg-transparent" src={rating} alt="" />
             </div>
             <div>
-              <p className="font-normal">Loved by 10,000+ users</p>
+              <p className="font-normal lg:text-sm">Loved by 10,000+ users</p>
             </div>
           </div>
         </div>
