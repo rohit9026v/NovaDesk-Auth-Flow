@@ -40,9 +40,10 @@ const Login = () => {
 
   return (
     <div className="flex min-h-screen flex-col items-center p-4 lg:p-8 2xl:p-10 gap-8 ">
-
       <div className="flex flex-col">
-        <h1 className="text-2xl lg:text-3xl 2xl:text-4xl font-semibold">Welcome back</h1>
+        <h1 className="text-2xl lg:text-3xl 2xl:text-4xl font-semibold">
+          Welcome back
+        </h1>
         <div className="flex gap-1  font-normal text-sm lg:text-base">
           <p className="text-gray-500 ">Don't have an account?</p>
           <Link to="/signup" className="text-blue-900 font-semibold">
@@ -83,8 +84,8 @@ const Login = () => {
               >
                 Forgot password?
               </Link>
-            </div>
-            <div className=" flex rounded-lg p-2 w-full border-gray-300 border justify-between items-center bg-gray-100 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out">
+            </div>  
+            <div className="rounded-lg w-full  border-gray-300 border bg-gray-100 p-2 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out flex">
               <input
                 type={isVisible ? "text" : "password"}
                 className=" flex-1 outline-0"
