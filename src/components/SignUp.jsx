@@ -113,6 +113,7 @@ const SignUp = () => {
               {...register("password")}
             />
             <button
+            type="button"
               onClick={() => setIsVisible((prev) => !prev)}
               className="w-5 cursor-pointer transition ease-in-out active:scale-90 duration-100"
             >
@@ -136,6 +137,7 @@ const SignUp = () => {
               {...register("confirmPassword")}
             />
             <button
+            type="button"
               onClick={() => setIsConfirmVisible((prev) => !prev)}
               className="w-5 cursor-pointer transition ease-in-out active:scale-90 duration-100"
             >

@@ -9,11 +9,11 @@ const useLocal = () => {
     return JSON.parse(localStorage.getItem(key));
   };
 
-  const clearLocal = (key) => {
-    localStorage.clear(key)
+  const removeLocal = (key) => {
+    localStorage.removeItem(key)
   }
 
-  return { setLocal, getLocal, clearLocal };
+  return { setLocal, getLocal, removeLocal };
 };
 
 export default useLocal;

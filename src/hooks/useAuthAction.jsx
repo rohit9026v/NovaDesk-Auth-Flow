@@ -23,7 +23,6 @@ const useAuthAction = () => {
         setLocal("savedUser", {
           userName: existed.userName,
           email: existed.email,
-          password: existed.password,
         });
       }
       navigate("/loggedIn");
