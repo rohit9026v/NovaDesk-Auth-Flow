@@ -42,10 +42,10 @@ const Login = () => {
     <div className="flex min-h-screen flex-col items-center p-4 lg:p-8 2xl:p-10 gap-8 ">
 
       <div className="flex flex-col">
-        <h1 className="text-xl lg:text-3xl 2xl:text-4xl font-semibold">Welcome back</h1>
-        <div className="flex gap-1  font-normal">
+        <h1 className="text-2xl lg:text-3xl 2xl:text-4xl font-semibold">Welcome back</h1>
+        <div className="flex gap-1  font-normal text-sm lg:text-base">
           <p className="text-gray-500 ">Don't have an account?</p>
-          <Link to="/signup" className="text-blue-900 font-bold">
+          <Link to="/signup" className="text-blue-900 font-semibold">
             Sign up
           </Link>
         </div>
