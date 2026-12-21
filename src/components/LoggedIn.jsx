@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import useAuth from "../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import useLocal from "../hooks/useLocal";
@@ -14,15 +14,18 @@ import logout from "../assets/icons/logout.png";
 import play from "../assets/icons/play.png";
 import lock from "../assets/icons/lock.png";
 import sheild from "../assets/icons/sheild.png";
+import light from "../assets/icons/light.png";
+import dark from "../assets/icons/dark.png";
 
 const LoggedIn = () => {
   const { user, setUser } = useAuth();
   const navigate = useNavigate();
-  const { clearLocal } = useLocal();
+  const { setLocal, clearLocal } = useLocal();
+  const [isDark, setIsDark] = useState(false);
 
   return (
     <div className="flex flex-col w-screen min-h-screen pb-4">
-      <div className="flex justify-between w-full items-center border-b text-white border-[#2A275A] px-4 py-2 bg-[#131136]  text-base lg:text-xl">
+      <div className="flex justify-between w-full items-center border-b text-white border-[#2A275A] px-4 py-1 bg-[#131136]  text-base lg:text-xl">
         <div className="flex gap-2 items-center">
           <img
             className="border rounded-xl p-1 bg-gray-800 h-7"
@@ -31,11 +34,29 @@ const LoggedIn = () => {
           />
           <h3 className="font-bold">NovaDesk</h3>
         </div>
-        <div className="flex gap-4">
-          <div className="w-8 h-8 lg:w-10 lg:h-10 p-1 bg-[#E0E7FF] text-[#1E1B4B] rounded-full cursor-pointer transition ease-in-out active:scale-95 border flex items-center justify-center overflow-hidden">
-            RV
+        <div className="flex items-center gap-2">
+          <div>
+            <button
+              type="button"
+              className="w-7  lg:w-8  pt-1 cursor-pointer"
+              onClick={() => {
+                setIsDark((prev) => !prev);
+                setLocal("isDark", isDark);
+              }}
+            >
+              <img
+                className="w-full invert"
+                src={isDark ? dark : light}
+                alt=""
+              />
+            </button>
           </div>
-          <button
+
+          <div className="w-7 h-7 lg:w-8 lg:h-8 p-1 bg-[#E0E7FF] text-[#1E1B4B] rounded-full cursor-pointer transition ease-in-out active:scale-95 border flex items-center justify-center overflow-hidden">
+            <img src={userIcon} alt="" />
+          </div>
+
+          {/* <button
             type="button"
             onClick={() => {
               setUser(null);
@@ -45,7 +66,7 @@ const LoggedIn = () => {
             className="rounded-xl border text-[#FFFFFF] border-white py-0.5 px-2 cursor-pointer active:scale-95 transition duration-200 ease-in-out"
           >
             Log out
-          </button>
+          </button> */}
         </div>
       </div>
 
