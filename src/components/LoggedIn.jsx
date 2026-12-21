@@ -16,6 +16,7 @@ import lock from "../assets/icons/lock.png";
 import sheild from "../assets/icons/sheild.png";
 import light from "../assets/icons/light.png";
 import dark from "../assets/icons/dark.png";
+import bell from "../assets/icons/bell.png";
 
 const LoggedIn = () => {
   const { user, setUser } = useAuth();
@@ -34,7 +35,7 @@ const LoggedIn = () => {
           />
           <h3 className="font-bold">NovaDesk</h3>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-4">
           <div>
             <button
               type="button"
@@ -52,8 +53,14 @@ const LoggedIn = () => {
             </button>
           </div>
 
+          <div>
+            <button type="button" className="cursor-pointer w-7 lg:w-8 pt-1">
+              <img  className="invert w-full" src={bell} alt="Bell icon" />
+            </button>
+          </div>
+
           <div className="w-7 h-7 lg:w-8 lg:h-8 p-1 bg-[#E0E7FF] text-[#1E1B4B] rounded-full cursor-pointer transition ease-in-out active:scale-95 border flex items-center justify-center overflow-hidden">
-            <img src={userIcon} alt="" />
+            <img src={userIcon} alt="profile icon" />
           </div>
 
           {/* <button
