@@ -3,6 +3,8 @@ import loader from "../assets/icons/loading.svg";
 import right_arrow from "../assets/icons/right_arrow.png";
 import { useNavigate } from "react-router-dom";
 import tick from "../assets/icons/tick1.png";
+import { createPortal } from "react-dom";
+
 
 const SuccessModal = () => {
   const navigate = useNavigate();
@@ -25,8 +27,8 @@ const SuccessModal = () => {
     }
   }, [time, navigate]);
 
-  return (
-    <div className="flex items-center justify-center w-full min-h-screen p-2 px-4 lg:px-8 backdrop-blur-sm bg-black/40 fixed inset-0 z-50">
+  return createPortal (
+    <div className="flex items-center justify-center w-full min-h-screen p-2 px-4 lg:px-8 backdrop-blur-xs bg-black/40 fixed inset-0 z-50">
       <div className="flex flex-col justify-between items-center bg-white w-full max-w-sm lg:max-w-md 2xl:max-w-lg min-h-96 lg:min-h-112 2xl:min-h-124  border border-gray-200 rounded-xl gap-4 p-6 ">
         <div className="flex items-center justify-center bg-emerald-50 p-1.5 w-18 h-18 lg:w-20 lg:h-20  rounded-full">
           <div className="flex items-center justify-center bg-emerald-200 p-1.5  rounded-full">
@@ -74,7 +76,8 @@ const SuccessModal = () => {
           </p>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

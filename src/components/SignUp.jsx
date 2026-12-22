@@ -9,6 +9,8 @@ import useAuthAction from "../hooks/useAuthAction";
 import google from "../assets/icons/google.png";
 import facebook from "../assets/icons/facebook.png";
 import github from "../assets/icons/github.png";
+import { createPortal } from "react-dom";
+import SuccessModal from "./SuccessModal";
 
 const signUpSchema = z
   .object({
@@ -33,6 +35,7 @@ const signUpSchema = z
 const SignUp = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isConfirmVisible, setIsConfirmVisible] = useState(false);
+  const [isSucess, setIsSucess] = useState(false);
   const { signUp } = useAuthAction();
 
   const navigate = useNavigate();
@@ -54,7 +57,7 @@ const SignUp = () => {
   const onSubmit = (data) => {
     if (signUp(data)) {
       reset();
-      navigate("/");
+      setIsSucess(true);
     }
   };
 
@@ -77,7 +80,9 @@ const SignUp = () => {
         onSubmit={handleSubmit(onSubmit)}
       >
         <div className="flex flex-col gap-1">
-          <label htmlFor="userName" className="font-semibold ">Full Name</label>
+          <label htmlFor="userName" className="font-semibold ">
+            Full Name
+          </label>
           <input
             className="rounded-lg w-full border-gray-300 border bg-gray-100 p-2 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
             id="userName"
@@ -90,7 +95,9 @@ const SignUp = () => {
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="email" className="font-semibold ">Email address</label>
+          <label htmlFor="email" className="font-semibold ">
+            Email address
+          </label>
           <input
             className="rounded-lg w-full border-gray-300 border bg-gray-100 p-2 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
             id="email"
@@ -103,7 +110,9 @@ const SignUp = () => {
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="password" className="font-semibold ">Password</label>
+          <label htmlFor="password" className="font-semibold ">
+            Password
+          </label>
           <div className="flex rounded-lg w-full border-gray-300 border bg-gray-100 p-2 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out">
             <input
               type={isVisible ? "text" : "password"}
@@ -113,7 +122,7 @@ const SignUp = () => {
               {...register("password")}
             />
             <button
-            type="button"
+              type="button"
               onClick={() => setIsVisible((prev) => !prev)}
               className="w-5 cursor-pointer transition ease-in-out active:scale-90 duration-100"
             >
@@ -127,7 +136,9 @@ const SignUp = () => {
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="confirmPass" className="font-semibold ">Confirm Password</label>
+          <label htmlFor="confirmPass" className="font-semibold ">
+            Confirm Password
+          </label>
           <div className=" flex rounded-lg w-full border-gray-300 border bg-gray-100 p-2 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out">
             <input
               className="flex-1 outline-none"
@@ -137,7 +148,7 @@ const SignUp = () => {
               {...register("confirmPassword")}
             />
             <button
-            type="button"
+              type="button"
               onClick={() => setIsConfirmVisible((prev) => !prev)}
               className="w-5 cursor-pointer transition ease-in-out active:scale-90 duration-100"
             >
@@ -237,6 +248,8 @@ const SignUp = () => {
           </Link>
         </p>
       </div>
+
+      {isSucess && <SuccessModal />}
     </div>
   );
 };
