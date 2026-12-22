@@ -35,7 +35,7 @@ const LoggedIn = () => {
 
   return (
     <div className="flex flex-col w-screen min-h-screen pb-4">
-      <div className="flex justify-between w-full items-center border-b text-white border-[#2A275A] px-4 py-1 bg-[#131136]  text-base lg:text-xl">
+      <div className="flex justify-between w-full items-center border-b text-white border-[#2A275A] px-4 py-2 bg-[#131136]  text-base lg:text-xl">
         <div className="flex gap-2 items-center">
           <img
             className="border rounded-xl p-1 bg-gray-800 h-7"
@@ -48,7 +48,7 @@ const LoggedIn = () => {
           <div>
             <button
               type="button"
-              className="w-7  lg:w-8  pt-1 cursor-pointer"
+              className="w-5 lg:w-6  pt-1 cursor-pointer"
               onClick={() => {
                 setIsDark((prev) => !prev);
                 setLocal("isDark", isDark);
@@ -63,7 +63,7 @@ const LoggedIn = () => {
           </div>
 
           <div>
-            <button type="button" className="cursor-pointer w-7 lg:w-8 pt-1">
+            <button type="button" className="cursor-pointer w-5 lg:w-6 pt-1">
               <img className="invert w-full" src={bell} alt="Bell-icon" />
             </button>
           </div>
@@ -116,14 +116,14 @@ const LoggedIn = () => {
                   </Link>
                   <Link
                     className=" flex gap-2 lg:gap-3 outline-none w-full"
-                    to="security"
+                    to="/security"
                   >
                     <img className="h-4 lg:h-6" src={sheild} alt="" />
                     Security & Password
                   </Link>
                 </div>
 
-                <div className="flex items-center justify-center w-full  p-2 px-3">
+                <div className="flex items-center justify-center w-full p-3">
                   <button
                     className="flex cursor-pointer text-red-500 gap-2 lg:gap-3 w-full"
                     type="button"
@@ -136,18 +136,6 @@ const LoggedIn = () => {
               </div>
             )}
           </div>
-
-          {/* <button
-            type="button"
-            onClick={() => {
-              setUser(null);
-              clearLocal("savedUser");
-              navigate("/");
-            }}
-            className="rounded-xl border text-[#FFFFFF] border-white py-0.5 px-2 cursor-pointer active:scale-95 transition duration-200 ease-in-out"
-          >
-            Log out
-          </button> */}
         </div>
       </div>
 
@@ -279,17 +267,6 @@ const LoggedIn = () => {
                 </div>
               </div>
             </div>
-          </div>
-
-          <div>
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="flex gap-1 items-center bg-[#5246E5] p-4 rounded-2xl text-base lg:text-lg cursor-pointer transition ease-in-out duration-200 hover:bg-[#4338CA] active:scale-95 font-semibold"
-            >
-              Log out of NovaDesk
-              <img className="h-5 lg:h-6 invert " src={logout} alt="" />
-            </button>
           </div>
         </div>
       </div>
