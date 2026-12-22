@@ -19,6 +19,7 @@ import light from "../assets/icons/light.png";
 import dark from "../assets/icons/dark.png";
 import bell from "../assets/icons/bell.png";
 import user1 from "../assets/icons/user3.jpeg";
+import NotificationModal from "./NotificationModal";
 
 const LoggedIn = () => {
   const { user, setUser } = useAuth();
@@ -26,6 +27,7 @@ const LoggedIn = () => {
   const { setLocal, removeLocal } = useLocal();
   const [isDark, setIsDark] = useState(false);
   const [isDDOpen, setIsDDOpen] = useState(false);
+  const [isNotifOpen, setIsNotifOpen] = useState(false);
 
   const handleLogout = () => {
     setUser(null);
@@ -63,7 +65,13 @@ const LoggedIn = () => {
           </div>
 
           <div>
-            <button type="button" className="cursor-pointer w-5 lg:w-6 pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                setIsNotifOpen((prev) => !prev);
+              }}
+              className="cursor-pointer w-5 lg:w-6 pt-1"
+            >
               <img className="invert w-full" src={bell} alt="Bell-icon" />
             </button>
           </div>
@@ -270,6 +278,13 @@ const LoggedIn = () => {
           </div>
         </div>
       </div>
+      {isNotifOpen && (
+        <NotificationModal
+          onClose={() => {
+            setIsNotifOpen(false);
+          }}
+        />
+      )}
     </div>
   );
 };
