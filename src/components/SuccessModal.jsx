@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import loader from "../assets/icons/loading.svg";
 import right_arrow from "../assets/icons/right_arrow.png";
 import { useNavigate } from "react-router-dom";
@@ -6,6 +6,24 @@ import tick from "../assets/icons/tick1.png";
 
 const SuccessModal = () => {
   const navigate = useNavigate();
+
+  const [time, setTime] = useState(5);
+
+  useEffect(() => {
+    const timerId = setInterval(() => {
+      setTime((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+
+    return () => {
+      clearInterval(timerId);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (time === 0) {
+      navigate("/");
+    }
+  }, [time, navigate]);
 
   return (
     <div className="flex items-center justify-center w-full min-h-screen p-2 px-4 lg:px-8 backdrop-blur-sm bg-black/40 fixed inset-0 z-50">
@@ -36,14 +54,14 @@ const SuccessModal = () => {
         <div className="flex items-center justify-center p-2 lg:px-4  rounded-lg gap-2  bg-gray-200">
           <img className="w-7" src={loader} alt="loader icon" />
           <p className=" text-sm lg:text-base">
-            Redirecting to login page in 5 seconds...
+            Redirecting to login page in {time} seconds...
           </p>
         </div>
 
         <div className="flex flex-col items-center gap-2">
           <button
             type="button"
-            className=" flex justify-center items-center gap-2 rounded-lg bg-[#5246E5] text-white hover:bg-[#4338CA] p-2 cursor-pointer"
+            className=" flex justify-center w-full items-center gap-2 rounded-lg bg-[#5246E5] text-white hover:bg-[#4338CA] p-2 cursor-pointer"
             onClick={() => {
               navigate("/");
             }}

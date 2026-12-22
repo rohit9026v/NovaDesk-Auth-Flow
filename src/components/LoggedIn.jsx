@@ -21,7 +21,7 @@ import bell from "../assets/icons/bell.png";
 const LoggedIn = () => {
   const { user, setUser } = useAuth();
   const navigate = useNavigate();
-  const { setLocal, clearLocal } = useLocal();
+  const { setLocal, removeLocal } = useLocal();
   const [isDark, setIsDark] = useState(false);
 
   return (
@@ -55,7 +55,7 @@ const LoggedIn = () => {
 
           <div>
             <button type="button" className="cursor-pointer w-7 lg:w-8 pt-1">
-              <img  className="invert w-full" src={bell} alt="Bell icon" />
+              <img className="invert w-full" src={bell} alt="Bell icon" />
             </button>
           </div>
 
@@ -212,7 +212,7 @@ const LoggedIn = () => {
               type="button"
               onClick={() => {
                 setUser(null);
-                clearLocal("savedUser");
+                removeLocal("savedUser");
                 navigate("/");
               }}
               className="flex gap-1 items-center bg-[#5246E5] p-4 rounded-2xl text-base lg:text-lg cursor-pointer transition ease-in-out duration-200 hover:bg-[#4338CA] active:scale-95 font-semibold"

@@ -12,10 +12,11 @@ import TermOfServices from "./components/TermOfServices";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import PrivateRoute from "./components/PrivateRoute";
 import GuestRoute from "./components/GuestRoute";
-import SuccessModal from "./components/SucessfullModal";
+import SuccessModal from "./components/SuccessModal";
 import AdminRoute from "./components/AdminRoute";
 
 const App = () => {
+
   return (
     <>
       <Routes>
