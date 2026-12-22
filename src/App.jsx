@@ -12,11 +12,9 @@ import TermOfServices from "./components/TermOfServices";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import PrivateRoute from "./components/PrivateRoute";
 import GuestRoute from "./components/GuestRoute";
-import SuccessModal from "./components/SuccessModal";
 import AdminRoute from "./components/AdminRoute";
 
 const App = () => {
-
   return (
     <>
       <Routes>
@@ -39,7 +37,6 @@ const App = () => {
         <Route path="/socialLogin" element={<SocialLogin />} />
         <Route path="/terms&services" element={<TermOfServices />} />
         <Route path="/privacyPolicy" element={<PrivacyPolicy />} />
-        <Route path="/sucessfull" element={<SuccessModal />} />
       </Routes>
     </>
   );
