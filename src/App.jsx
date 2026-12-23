@@ -13,9 +13,10 @@ import PrivacyPolicy from "./components/PrivacyPolicy";
 import PrivateRoute from "./components/PrivateRoute";
 import GuestRoute from "./components/GuestRoute";
 import AdminRoute from "./components/AdminRoute";
-import Profile from "./components/Profile";
-import Security from "./components/Security";
-import Setting from "./components/Setting";
+import Profile from "./components/Profile&Settings/Profile";
+import Security from "./components/Profile&Settings/Security";
+import Setting from "./components/Profile&Settings/Setting";
+import SettingLayout from "./components/Profile&Settings/SettingLayout";
 
 const App = () => {
   return (
@@ -32,9 +33,11 @@ const App = () => {
 
         <Route element={<PrivateRoute />}>
           <Route path="/loggedIn" element={<LoggedIn />} />
-          <Route path="/setting" element={<Setting />} />
-          <Route path="/security" element={<Security />} />
-          <Route path="/profile" element={<Profile />} />
+          <Route path="/settings" element={<SettingLayout />}>
+            <Route path="setting" element={<Setting />} />
+            <Route path="security" element={<Security />} />
+            <Route path="profile" element={<Profile />} />
+          </Route>
         </Route>
 
         <Route element={<AdminRoute />}></Route>

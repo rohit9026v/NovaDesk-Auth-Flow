@@ -110,21 +110,21 @@ const LoggedIn = () => {
                 <div className="flex flex-col justify-center w-full  p-2 px-3 gap-2 lg:gap-3 border-b-2 border-gray-400 ">
                   <Link
                     className="flex gap-2 lg:gap-3 outline-none w-full"
-                    to="/profile"
+                    to="/settings"
                   >
                     <img className="w-4 lg:w-6" src={userIcon} alt="" />
                     My Profile
                   </Link>
                   <Link
                     className=" flex gap-2 lg:gap-3 outline-none w-full"
-                    to="/setting"
+                    to="/settings"
                   >
                     <img className="w-4 lg:w-6" src={setting} alt="" />
                     Acc Setting
                   </Link>
                   <Link
                     className=" flex gap-2 lg:gap-3 outline-none w-full"
-                    to="/security"
+                    to="/settings"
                   >
                     <img className="h-4 lg:h-6" src={sheild} alt="" />
                     Security & Password
