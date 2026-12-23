@@ -31,15 +31,15 @@ const NotificationModal = () => {
           </p>
         </div>
 
-        <div className="flex items-center justify-center p-2 lg:px-4  rounded-lg gap-2  bg-gray-200">
-          <img className="w-7" src={tick} alt="loader icon" />
+        <div className="flex items-center justify-center p-2  gap-2 text-emerald-600 rounded-2xl bg-emerald-100">
+          <img className="w-5" src={tick} alt="loader icon" />
           <p className=" text-sm lg:text-base">All caught up</p>
         </div>
 
         <div className="flex flex-col items-center gap-2">
           <button
             type="button"
-            className=" flex justify-center w-full items-center gap-2 rounded-lg bg-[#5246E5] text-white hover:bg-[#4338CA] p-2 cursor-pointer"
+            className=" flex justify-center w-full items-center gap-2 rounded-lg bg-emerald-500 text-white hover:bg-emerald-600 p-2 cursor-pointer"
             onClick={onclose}
           >
             Got It
