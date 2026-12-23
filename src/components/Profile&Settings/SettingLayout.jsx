@@ -41,21 +41,21 @@ const SettingLayout = () => {
                 className="flex items-center gap-2 lg:gap-3 outline-none w-full"
                 to="/settings"
               >
-                <img className="w-4 lg:w-6" src={userIcon} alt="" />
+                <img className="w-5 lg:w-6" src={userIcon} alt="" />
                 My Profile
               </Link>
               <Link
                 className=" flex items-center  gap-2 lg:gap-3 outline-none w-full"
                 to="/settings"
               >
-                <img className="w-4 lg:w-6" src={setting} alt="" />
+                <img className="w-5 lg:w-6" src={setting} alt="" />
                 Acc Setting
               </Link>
               <Link
                 className=" flex items-center  gap-2 lg:gap-3 outline-none w-full"
                 to="/settings"
               >
-                <img className="h-4 lg:h-6" src={sheild} alt="" />
+                <img className="h-5 lg:h-6" src={sheild} alt="" />
                 Security & Password
               </Link>
             </div>
@@ -66,15 +66,14 @@ const SettingLayout = () => {
                 type="button"
                 onClick={handleLogout}
               >
-                <img className="w-4 lg:w-6" src={logout} alt="logout" />
+                <img className="w-5 lg:w-6" src={logout} alt="logout" />
                 Logout
               </button>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border flex-1 border-gray-400">
-          dsfs
+        <div className="bg-white rounded-2xl border p-6 flex-1 border-gray-400">
           <Outlet />
         </div>
       </div>
