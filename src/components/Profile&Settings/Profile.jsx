@@ -101,22 +101,22 @@ const Profile = () => {
               placeholder="Phone number"
               type="text"
               id="name"
-            />
+              />
+            </div>
+            <div className="flex gap-4">
+              <button
+                className="p-2 rounded-lg bg-indigo-500 text-white cursor-pointer hover:bg-indigo-600"
+                type="submit"
+              >
+                {" "}
+                Save Changes{" "}
+              </button>
+              <button className="p-2 rounded-lg border border-gray-400 cursor-pointer hover:bg-gray-100">
+                {" "}
+                Cancel{" "}
+              </button>
+            </div>
           </div>
-          <div className="flex gap-4">
-            <button
-              className="p-2 rounded-lg bg-indigo-500 text-white cursor-pointer hover:bg-indigo-600"
-              type="submit"
-            >
-              {" "}
-              Save Changes{" "}
-            </button>
-            <button className="p-2 rounded-lg border border-gray-400 cursor-pointer hover:bg-gray-100">
-              {" "}
-              Cancel{" "}
-            </button>
-          </div>
-        </div>
       </div>
     </form>
   );
