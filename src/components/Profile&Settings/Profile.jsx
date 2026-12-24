@@ -9,8 +9,8 @@ const Profile = () => {
   };
 
   const handleRemove = () => {
-    console.log("remove working")
-  }
+    console.log("remove working");
+  };
 
   return (
     <form className="flex flex-col" action="">
@@ -23,7 +23,9 @@ const Profile = () => {
               alt="profile-photo"
             />
           </div>
-          <div className="rounded-full  bg-white z-10 p-1 w-8 h-8">
+          <div
+            className="rounded-full  bg-white z-10 p-1 w-8 h-8 shadow-[0_4px_20px_rgba(0,0,0,0.2)]"
+          >
             <img src={camera} alt="camera-icon" />
           </div>
         </div>
@@ -32,11 +34,13 @@ const Profile = () => {
           <h2 className="font-semibold lg:text-lg">Profile Photo</h2>
           <p className="text-gray-600">JPG,PNG or WebP. Max size 2 MB.</p>
           <div className="flex flex-col lg:flex-row gap-4">
-            <div className="flex items-center border border-gray-400 rounded-lg p-1 lg:p-2 cursor-pointer">
-              <label className="flex gap-0.5 cursor-pointer" htmlFor="profile-photo">
-                {" "}
-                <img className="w-6 cursor-pointer" src={upload} alt="" />
-                Upload Photo{" "}
+            <div className="flex items-center justify-center border border-gray-400 rounded-lg p-1 lg:p-2 cursor-pointer">
+              <label
+                className="flex gap-0.5 cursor-pointer"
+                htmlFor="profile-photo"
+              >
+                <img className="w-6 cursor-pointer" src={upload} alt="uploadIcon" />
+                Upload Photo
               </label>
               <input
                 type="file"
@@ -47,7 +51,13 @@ const Profile = () => {
               />
             </div>
 
-            <button type="button" onClick={handleRemove} className="text-red-500 cursor-pointer">Remove</button>
+            <button
+              type="button"
+              onClick={handleRemove}
+              className="text-red-500 cursor-pointer"
+            >
+              Remove
+            </button>
           </div>
         </div>
       </div>
@@ -94,10 +104,17 @@ const Profile = () => {
             />
           </div>
           <div className="flex gap-4">
-            <button className="p-2 rounded-lg bg-indigo-500 text-white cursor-pointer hover:bg-indigo-600"
-            type="submit"
-            > Save Changes </button>
-            <button className="p-2 rounded-lg border border-gray-400 cursor-pointer hover:bg-gray-100"> Cancel </button>
+            <button
+              className="p-2 rounded-lg bg-indigo-500 text-white cursor-pointer hover:bg-indigo-600"
+              type="submit"
+            >
+              {" "}
+              Save Changes{" "}
+            </button>
+            <button className="p-2 rounded-lg border border-gray-400 cursor-pointer hover:bg-gray-100">
+              {" "}
+              Cancel{" "}
+            </button>
           </div>
         </div>
       </div>

@@ -46,7 +46,7 @@ const SettingLayout = () => {
               </Link>
               <Link
                 className=" flex items-center  gap-2 lg:gap-3 outline-none w-full"
-                to="/settings"
+                to="/preference"
               >
                 <img className="w-5 lg:w-6" src={setting} alt="" />
                 Acc Setting
