@@ -5,9 +5,10 @@ import SignUp from "./components/SignUp";
 import Login from "./components/Login";
 import Forgot from "./components/Forgot";
 import NotFound from "./components/NotFound";
-import LoggedIn from "./components/LoggedIn";
+import Plan from "./components/Plan";
 import Passreset from "./components/Passreset";
 import SocialLogin from "./components/SocialLogin";
+import DashBoard from "./components/DashBoard";
 import TermOfServices from "./components/TermOfServices";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import PrivateRoute from "./components/PrivateRoute";
@@ -17,6 +18,7 @@ import Profile from "./components/Profile&Settings/Profile";
 import Security from "./components/Profile&Settings/Security";
 import Preference from "./components/Profile&Settings/Preference";
 import SettingLayout from "./components/Profile&Settings/SettingLayout";
+import AppLayout from "./components/AppLayout";
 
 const App = () => {
   return (
@@ -32,11 +34,14 @@ const App = () => {
         </Route>
 
         <Route element={<PrivateRoute />}>
-          <Route path="/loggedIn" element={<LoggedIn />} />
-          <Route path="/settings" element={<SettingLayout />}>
-            <Route path="preference" element={<Preference />} />
-            <Route path="security" element={<Security />} />
-            <Route path="profile" element={<Profile />} />
+          <Route element={<AppLayout />}>
+            <Route path="plans" element={<Plan />} />
+            <Route path="dashBoard" element={<DashBoard />} />
+            <Route path="settings" element={<SettingLayout />}>
+              <Route path="preference" element={<Preference />} />
+              <Route path="security" element={<Security />} />
+              <Route path="profile" element={<Profile />} />
+            </Route>
           </Route>
         </Route>
 
@@ -44,8 +49,8 @@ const App = () => {
 
         <Route path="*" element={<NotFound />} />
         <Route path="/socialLogin" element={<SocialLogin />} />
-        <Route path="/terms&services" element={<TermOfServices />} />
-        <Route path="/privacyPolicy" element={<PrivacyPolicy />} />
+        <Route path="/terms-of-services" element={<TermOfServices />} />
+        <Route path="/privacy-Policy" element={<PrivacyPolicy />} />
       </Routes>
     </>
   );

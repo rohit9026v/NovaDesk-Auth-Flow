@@ -25,7 +25,7 @@ const useAuthAction = () => {
           email: existed.email,
         });
       }
-      navigate("/loggedIn");
+      navigate("/appLayout");
     } else {
       alert("Kindly verify your credentials!");
     }
