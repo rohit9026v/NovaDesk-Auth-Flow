@@ -3,7 +3,7 @@ import bell from "../assets/icons/bold_bell.png";
 import tick from "../assets/icons/tick1.png";
 import { createPortal } from "react-dom";
 
-const NotificationModal = () => {
+const NotificationModal = (onClose) => {
   return createPortal(
     <div className="flex items-center justify-center w-full min-h-screen p-2 px-4 lg:px-8 backdrop-blur-xs bg-black/40 fixed inset-0 z-50">
       <div className="flex flex-col justify-between items-center bg-white w-full max-w-sm lg:max-w-md 2xl:max-w-lg min-h-96 lg:min-h-112 2xl:min-h-124  border border-gray-200 rounded-xl gap-4 p-6 ">
@@ -40,7 +40,7 @@ const NotificationModal = () => {
           <button
             type="button"
             className=" flex justify-center w-full items-center gap-2 rounded-lg bg-emerald-500 text-white hover:bg-emerald-600 p-2 cursor-pointer"
-            onClick={onclose}
+            onClick={onClose}
           >
             Got It
           </button>

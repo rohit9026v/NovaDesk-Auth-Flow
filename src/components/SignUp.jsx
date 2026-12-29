@@ -24,7 +24,7 @@ const signUpSchema = z
       .string()
       .trim()
       .min(8, "Minimum 8 characters are required")
-      .regex(/[@#$%&*]/, "Password must contain a special Character"),
+      .regex(/[@#$%&*!_-?]/, "Password must contain a special Character"),
     confirmPassword: z.string().trim(),
   })
   .refine((data) => data.password === data.confirmPassword, {

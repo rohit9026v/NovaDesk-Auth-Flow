@@ -4,7 +4,7 @@ import { Outlet } from 'react-router-dom'
 
 const AppLayout = () => {
   return (
-    <div className="flex flex-col w-screen min-h-screen pb-4">
+    <div>
         <Nav />
         <main>
             <Outlet />

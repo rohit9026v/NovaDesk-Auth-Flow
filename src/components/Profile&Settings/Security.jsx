@@ -1,14 +1,82 @@
 import React, { useState } from "react";
 import hide from "../../assets/icons/hide.png";
 import view from "../../assets/icons/view.png";
+import useLocal from "../../hooks/useLocal.jsx";
+import * as z from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import useAuth from "../../hooks/useAuth.jsx";
+
+const SecuritySchema = z
+  .object({
+    currPassword: z
+      .string()
+      .trim()
+      .min(1, { message: "Please enter your current password" }),
+    newPassword: z
+      .string()
+      .trim()
+      .min(8, "Minimum 8 characters are required")
+      .regex(/[@#$%&*!_-?]/, "Password must contain a special character"),
+    confirmNewPassword: z.string().trim().min(1),
+  })
+  .refine((data) => data.newPassword === data.confirmNewPassword, {
+    message: "Passwords do not match",
+    path: ["confirmNewPassword"],
+  })
+  .refine((data) => data.currPassword !== data.newPassword, {
+    message: "Old and new passwords can't be the same",
+    path: ["newPassword"],
+  });
 
 const Security = () => {
+  const { user } = useAuth();
+  const { getLocal, setLocal, removeLocal } = useLocal();
   const [currPassIsVis, setCurrPassIsVis] = useState(false);
   const [newPassIsVis, setNewPassIsVis] = useState(false);
   const [newCnfPassIsVis, setnewCnfPassIsVis] = useState(false);
 
+  const {
+    register,
+    handleSubmit,
+    setError,
+    reset,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(SecuritySchema),
+    defaultValues: {
+      currPassword: "",
+      newPassword: "",
+      confirmNewPassword: "",
+    },
+  });
+
+  const onSubmit = (data) => {
+    if (user?.email) return;
+    const userArr = getLocal("novadesk_users") || [];
+    let isUpdated = false;
+
+    const updatedUsers = userArr.map((item) => {
+      if (item.email === user.email && item.password === data.currPassword) {
+        isUpdated = true;
+        return { ...item, password: data.currPassword };
+      }
+      return item;
+    });
+    if (!isUpdated) {
+      setError("currPassword", {
+        type: "manual",
+        message: "Kindly enter a correct password.",
+      });
+      return;
+    }
+    setLocal("novadesk_users", updatedUsers);
+    alert("Password updation successful");
+    reset();
+  };
+
   return (
-    <div>
+    <form onSubmit={handleSubmit(onSubmit)}>
       <div>
         <h2 className="font-semibold text-lg lg:text-xl">Change Password</h2>
 
@@ -20,6 +88,7 @@ const Security = () => {
             <div className="flex items-center justify-between border border-gray-400 rounded-lg p-2 w-full">
               <input
                 className="flex-1 outline-none"
+                {...register("currPassword")}
                 type={currPassIsVis ? "text" : "password"}
                 id="currPass"
               />
@@ -35,6 +104,9 @@ const Security = () => {
                 />
               </button>
             </div>
+            {errors.currPassword && (
+              <p className="text-red-500">{errors.currPassword.message}</p>
+            )}
           </div>
 
           <div className="flex flex-col gap-4 lg:flex-row">
@@ -45,6 +117,7 @@ const Security = () => {
               <div className="flex items-center justify-between border border-gray-400 rounded-lg p-2 w-full">
                 <input
                   className="flex-1 outline-none"
+                  {...register("newPassword")}
                   type={newPassIsVis ? "text" : "password"}
                   id="newPass"
                 />
@@ -60,6 +133,9 @@ const Security = () => {
                   />
                 </button>
               </div>
+              {errors.newPassword && (
+                <p className="text-red-500">{errors.newPassword.message}</p>
+              )}
             </div>
             <div className="flex flex-col gap-1 w-full lg:w-[calc(50%-0.5rem)]">
               <label htmlFor="cnfNewPass" className="font-medium">
@@ -68,6 +144,7 @@ const Security = () => {
               <div className="flex items-center justify-between border border-gray-400 rounded-lg p-2 w-full">
                 <input
                   className="flex-1 outline-none"
+                  {...register("confirmNewPassword")}
                   type={newCnfPassIsVis ? "text" : "password"}
                   id="cnfNewPass"
                 />
@@ -83,6 +160,11 @@ const Security = () => {
                   />
                 </button>
               </div>
+              {errors.confirmNewPassword && (
+                <p className="text-red-500">
+                  {errors.confirmNewPassword.message}
+                </p>
+              )}
             </div>
           </div>
 
@@ -129,7 +211,7 @@ const Security = () => {
           </div>
         </div>
       </div>
-    </div>
+    </form>
   );
 };
 

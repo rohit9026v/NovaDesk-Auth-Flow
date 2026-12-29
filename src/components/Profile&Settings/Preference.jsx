@@ -1,8 +1,13 @@
 import React from "react";
 import light from "../../assets/icons/light.png";
 import dark from "../../assets/icons/dark.png";
+import useLocal from "../../hooks/useLocal.jsx"
 
 const Preference = () => {
+
+  const {getLocal,setLocal, removeLocal} = useLocal();
+
+
   return (
     <div className="w-full h-full flex flex-col">
       <h2 className="font-semibold text-lg lg:text-xl">Preferences</h2>

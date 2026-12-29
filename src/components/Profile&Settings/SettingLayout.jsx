@@ -6,9 +6,11 @@ import logout from "../../assets/icons/logout.png";
 import sheild from "../../assets/icons/sheild.png";
 import userIcon from "../../assets/icons/user.png";
 import setting from "../..//assets/icons/setting.png";
+import useLocal from "../../hooks/useLocal";
 
 const SettingLayout = () => {
   const { user, setUser } = useAuth();
+  const {removeLocal} = useLocal();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -18,7 +20,7 @@ const SettingLayout = () => {
   };
 
   return (
-    <div className="flex flex-col gap-6 p-6 py-4 lg:px-14 bg-gray-50 w-full">
+    <div className="flex flex-col gap-6 p-6 py-2 lg:px-14 bg-gray-50 w-full">
       <div className="flex flex-col gap-4 lg:gap-6">
         <button
           type="button"
