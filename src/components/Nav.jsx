@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import useAuth from "../hooks/useAuth";
 import { Link, useNavigate } from "react-router-dom";
 import useLocal from "../hooks/useLocal";
@@ -20,12 +20,33 @@ const Nav = () => {
   const [isDark, setIsDark] = useState(false);
   const [isDDOpen, setIsDDOpen] = useState(false);
   const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const DropRef = useRef(null);
+  const NotificationRef = useRef(null);
 
   const handleLogout = () => {
     setUser(null);
     removeLocal("savedUser");
     navigate("/");
   };
+
+  useEffect(() => {
+    if (!isDDOpen && !isNotifOpen) return;
+
+    const handleClick = (e) => {
+      if (!DropRef.current?.contains(e.target)) {
+        setIsDDOpen(false);
+      }
+      if (!NotificationRef.current?.contains(e.target)) {
+        setIsNotifOpen(false);
+      }
+    };
+
+    document.addEventListener("click", handleClick);
+
+    return () => {
+      document.removeEventListener("click", handleClick);
+    };
+  }, [isDDOpen, isNotifOpen]);
 
   return (
     <div className="flex flex-col w-screen">
@@ -56,7 +77,7 @@ const Nav = () => {
             </button>
           </div>
 
-          <div>
+          <div ref={NotificationRef}>
             <button
               type="button"
               onClick={() => {
@@ -68,7 +89,7 @@ const Nav = () => {
             </button>
           </div>
 
-          <div className="relative">
+          <div ref={DropRef} className="relative">
             <button
               type="button"
               onClick={() => {
@@ -102,21 +123,30 @@ const Nav = () => {
                 <div className="flex flex-col justify-center w-full  p-2 px-3 gap-2 lg:gap-3 border-b-2 border-gray-400 ">
                   <Link
                     className="flex gap-2 lg:gap-3 outline-none w-full"
-                    to="/settings"
+                    onClick={() => {
+                      setIsDDOpen(false);
+                    }}
+                    to="/settings/profile"
                   >
                     <img className="w-4 lg:w-6" src={userIcon} alt="" />
                     My Profile
                   </Link>
                   <Link
                     className=" flex gap-2 lg:gap-3 outline-none w-full"
-                    to="/settings"
+                    onClick={() => {
+                      setIsDDOpen(false);
+                    }}
+                    to="/settings/preference"
                   >
                     <img className="w-4 lg:w-6" src={setting} alt="" />
                     Acc Setting
                   </Link>
                   <Link
                     className=" flex gap-2 lg:gap-3 outline-none w-full"
-                    to="/settings"
+                    onClick={() => {
+                      setIsDDOpen(false);
+                    }}
+                    to="/settings/security"
                   >
                     <img className="h-4 lg:h-6" src={sheild} alt="" />
                     Security & Password

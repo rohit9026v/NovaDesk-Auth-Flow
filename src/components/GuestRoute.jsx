@@ -5,7 +5,7 @@ import { Navigate, Outlet } from "react-router-dom";
 const GuestRoute = () => {
   const { user } = useAuth();
 
-  return user ? <Navigate to="/main" replace /> : <Outlet />;
+  return user ? <Navigate to="/plans" replace /> : <Outlet />;
 };
 
 export default GuestRoute;
