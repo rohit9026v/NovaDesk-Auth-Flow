@@ -12,12 +12,13 @@ import dark from "../assets/icons/dark.png";
 import bell from "../assets/icons/bell.png";
 import user1 from "../assets/icons/user3.jpeg";
 import NotificationModal from "./NotificationModal";
+import useTheme from "../hooks/useTheme";
 
 const Nav = () => {
   const { user, setUser } = useAuth();
   const navigate = useNavigate();
-  const { setLocal, removeLocal } = useLocal();
-  const [isDark, setIsDark] = useState(false);
+  const { setLocal, getLocal, removeLocal } = useLocal();
+  const { isDark, setIsDark } = useTheme();
   const [isDDOpen, setIsDDOpen] = useState(false);
   const [isNotifOpen, setIsNotifOpen] = useState(false);
   const DropRef = useRef(null);

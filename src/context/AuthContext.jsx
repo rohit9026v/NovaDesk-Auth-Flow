@@ -1,6 +1,5 @@
 import React, { createContext, useState } from "react";
 import useLocal from "../hooks/useLocal";
-import { Navigate } from "react-router-dom";
 
 export const AuthContext = createContext(null);
 
