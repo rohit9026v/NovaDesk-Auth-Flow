@@ -24,8 +24,8 @@ const ProfileSchema = z.object({
 });
 
 const Profile = () => {
-  const { getLocal, setLocal, removeLocal } = useLocal();
-  const { user } = useAuth();
+  const { getLocal, setLocal } = useLocal();
+  const { user, setUser } = useAuth();
 
   const {
     register,
@@ -51,7 +51,39 @@ const Profile = () => {
   };
 
   const onSubmit = (data) => {
-    console.log(data);
+    const isConfirmed = confirm(
+      "Are you sure you want to update your details?",
+    );
+
+    if (isConfirmed) {
+      const userArr = getLocal("novadesk_users");
+      const updatedArr = userArr.map((item) => {
+        if (item.email === user.email) {
+          return {
+            ...item,
+            fullName: data.fullName,
+            userName: data.userName,
+            email: data.email,
+            phone: data.phone,
+          };
+        }
+        return item;
+      });
+      setLocal("novadesk_users", updatedArr);
+      setLocal("savedUser", {
+        fullName: data.fullName,
+        userName: data.userName,
+        email: data.email,
+        phone: data.phone,
+      });
+      setUser({
+        fullName: data.fullName,
+        userName: data.userName,
+        email: data.email,
+        phone: data.phone,
+      });
+      reset();
+    }
   };
 
   return (
@@ -171,8 +203,13 @@ const Profile = () => {
               {" "}
               Save Changes{" "}
             </button>
-            <button className="p-2 rounded-lg border border-gray-400 cursor-pointer hover:bg-gray-100">
-              {" "}
+            <button
+              className="p-2 rounded-lg border border-gray-400 cursor-pointer hover:bg-gray-100"
+              type="button"
+              onClick={() => {
+                reset();
+              }}
+            >
               Cancel{" "}
             </button>
           </div>
