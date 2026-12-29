@@ -1,12 +1,32 @@
-import React from "react";
+import React, { useState } from "react";
 import light from "../../assets/icons/light.png";
 import dark from "../../assets/icons/dark.png";
-import useLocal from "../../hooks/useLocal.jsx"
+import useLocal from "../../hooks/useLocal.jsx";
+import useAuth from "../../hooks/useAuth.jsx";
+import { useNavigate } from "react-router-dom";
 
 const Preference = () => {
+  const { user, setUser } = useAuth();
+  const { getLocal, setLocal, removeLocal } = useLocal();
+  const [emailNotify, setEmailNotify] = useState(false);
+  const [isDark, setIsDark] = useState(() => getLocal("isDark") ?? false);
+  const navigate = useNavigate();
 
-  const {getLocal,setLocal, removeLocal} = useLocal();
+  const handleToggle = () => {};
 
+  const handleDelete = () => {
+    const isconfirmed = confirm(
+      "Are your sure you want to delete your account this will lead to delete all your data!",
+    );
+    if (isconfirmed) {
+      const userArr = getLocal("novadesk_users") || [];
+      const updatedArr = userArr.filter((item) => item.email !== user.email);
+      setLocal("novadesk_users", updatedArr);
+      removeLocal("savedUser");
+      setUser(null);
+      navigate("/");
+    }
+  };
 
   return (
     <div className="w-full h-full flex flex-col">
@@ -20,11 +40,23 @@ const Preference = () => {
             </p>
           </div>
           <div className="flex rounded-lg items-center bg-gray-300 p-1  gap-2">
-            <button className="flex flex-col lg:flex-row items-center bg-white rounded-lg p-1 gap-1 px-2">
+            <button
+              className="flex flex-col lg:flex-row items-center bg-white rounded-lg p-1 gap-1 px-2"
+              onClick={() => {
+                setEmailNotify((prev) => !prev);
+                handleToggle();
+              }}
+            >
               <img className="w-5" src={light} alt="" />
               Light
             </button>
-            <button className="flex flex-col lg:flex-row items-center bg-white rounded-lg p-1 gap-1 px-2">
+            <button
+              className="flex flex-col lg:flex-row items-center bg-white rounded-lg p-1 gap-1 px-2"
+              onClick={() => {
+                setEmailNotify((prev) => !prev);
+                handleToggle();
+              }}
+            >
               <img className="w-5" src={dark} alt="" />
               Dark
             </button>
@@ -41,10 +73,18 @@ const Preference = () => {
           <div>
             <button
               type="button"
+              onClick={() => {
+                setEmailNotify((prev) => !prev);
+                handleToggle();
+              }}
               role="switch"
-              className=" w-14 cursor-pointer h-8 p-1 rounded-full shrink-0 bg-indigo-500"
+              className={`w-14 cursor-pointer h-8 p-1 rounded-full shrink-0 bg-indigo-500`}
             >
-              <span className="rounded-full h-6 w-6 bg-white block"> </span>
+              <span
+                className={`rounded-full h-6 w-6 bg-white block ${emailNotify ? "translate-x-6" : "translate-x-0"}`}
+              >
+                {" "}
+              </span>
             </button>
           </div>
         </div>
@@ -80,7 +120,11 @@ const Preference = () => {
             </p>
           </div>
           <div className="flex rounded-lg items-center p-1 gap-2">
-            <button className="flex items-center border-red-500 border-2 outline-none cursor-pointer rounded-lg p-1 gap-1 px-2">
+            <button
+              type="button"
+              className="flex items-center border-red-500 border-2 outline-none cursor-pointer rounded-lg p-1 gap-1 px-2"
+              onClick={handleDelete}
+            >
               Delete Account
             </button>
           </div>

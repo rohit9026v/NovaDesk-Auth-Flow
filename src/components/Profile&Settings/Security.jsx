@@ -17,7 +17,7 @@ const SecuritySchema = z
       .string()
       .trim()
       .min(8, "Minimum 8 characters are required")
-      .regex(/[@#$%&*!_-?]/, "Password must contain a special character"),
+      .regex(/[@#$%&*!_\-?]/, "Password must contain a special character"),
     confirmNewPassword: z.string().trim().min(1),
   })
   .refine((data) => data.newPassword === data.confirmNewPassword, {
