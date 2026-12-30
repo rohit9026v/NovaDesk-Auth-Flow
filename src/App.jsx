@@ -19,6 +19,7 @@ import Security from "./components/Profile&Settings/Security";
 import Preference from "./components/Profile&Settings/Preference";
 import SettingLayout from "./components/Profile&Settings/SettingLayout";
 import AppLayout from "./components/AppLayout";
+import Payment from "./components/Payment";
 
 const App = () => {
   return (
@@ -36,6 +37,7 @@ const App = () => {
         <Route element={<PrivateRoute />}>
           <Route element={<AppLayout />}>
             <Route path="plans" element={<Plan />} />
+            <Route path="payment" element={<Payment />} />
             <Route path="dashBoard" element={<DashBoard />} />
             <Route path="settings" element={<SettingLayout />}>
               <Route path="preference" element={<Preference />} />

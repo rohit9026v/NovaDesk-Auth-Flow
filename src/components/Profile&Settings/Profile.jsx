@@ -42,8 +42,8 @@ const Profile = () => {
     },
   });
 
-  const handleImageChange = () => {
-    console.log("working");
+  const handleImageChange = (e) => {
+    console.log(e);
   };
 
   const handleRemove = () => {
@@ -123,7 +123,9 @@ const Profile = () => {
                 id="profile-photo"
                 accept="image/png, image/jpeg, image/webp"
                 className="hidden"
-                onChange={handleImageChange}
+                onChange={(e) => {
+                  handleImageChange(e);
+                }}
               />
             </div>
 

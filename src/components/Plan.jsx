@@ -9,11 +9,11 @@ const Plan = () => {
 
   return (
     <div className="flex flex-col bg-[#F9FAFB] flex-1">
-      <div className=" overflow-hidden w-full h-72">
+      <div className=" overflow-hidden w-full h-84">
         <img className="w-full h-full object-cover" src={bg} alt="" />
       </div>
 
-      <div className="flex flex-col items-center -mt-55 z-10 text-white text-sm lg:text-base gap-8 ">
+      <div className="flex flex-col items-center -mt-68 z-10 text-white text-sm lg:text-base gap-8 ">
         <div className="rounded-2xl bg-emerald-100 p-1 px-4 flex items-center justify-center gap-1">
           <img className="w-6" src={correct} alt="" />
           <p className="text-emerald-700">Step 1 of 2 Choose Plan</p>
