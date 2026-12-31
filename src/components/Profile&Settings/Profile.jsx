@@ -1,6 +1,6 @@
-import React from "react";
-import user1 from "../../assets/icons/user3.jpeg";
-import camera from "../../assets/icons/camera.png";
+import React, { useState } from "react";
+import defAvatar from "../../assets/icons/defAvatar.png";
+import view from "../../assets/icons/full.png";
 import upload from "../../assets/icons/upload.png";
 import useLocal from "../../hooks/useLocal.jsx";
 import * as z from "zod";
@@ -9,27 +9,47 @@ import { useForm } from "react-hook-form";
 import useAuth from "../../hooks/useAuth.jsx";
 
 const ProfileSchema = z.object({
-  fullName: z.string().trim(),
-  userName: z.string().trim(),
-  email: z
-    .string()
-    .trim()
-    .min(1, "Email is required")
-    .email("Invalid email format"),
+  avatar: z.preprocess(
+    (value) =>
+      value instanceof FileList ? (value.item(0) ?? undefined) : value,
+    z
+      .instanceof(File)
+      .refine(
+        (file) => ["image/jpeg", "image/png", "image/webp"].includes(file.type),
+        "Only JPG, PNG and WebP images are allowed",
+      )
+      .refine(
+        (file) => file.size <= 512000,
+        "Image must be less than or equal to 512KBs",
+      )
+      .optional(),
+  ),
+  fullName: z.string().trim().optional(),
+  userName: z.string().trim().optional(),
+  email: z.preprocess(
+    (v) => (typeof v === "string" && v.trim() === "" ? undefined : v),
+    z.string().trim().email("Invalid email format").optional(),
+  ),
   phone: z
     .string()
     .trim()
-    .min(10, "Kindly enter a valid phone number")
-    .max(10, "Enter phone number without prefix"),
+    .max(10, "Please enter number without prefix")
+    .optional()
+    .refine(
+      (values) => !values || /^\d{10}$/.test(val),
+      "Please enter a valid phone number",
+    ),
 });
 
 const Profile = () => {
   const { getLocal, setLocal } = useLocal();
   const { user, setUser } = useAuth();
+  const [imageURL, setImageURL] = useState(user.avatar || defAvatar);
 
   const {
     register,
     handleSubmit,
+    setError,
     reset,
     formState: { errors },
   } = useForm({
@@ -42,49 +62,79 @@ const Profile = () => {
     },
   });
 
-  const handleImageChange = (e) => {
-    console.log(e);
+  const handleAvatarUpdate = (e) => {
+    const avatar = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = () => {
+      setImageURL(reader.result);
+    };
+    reader.readAsDataURL(avatar);
   };
 
   const handleRemove = () => {
-    console.log("remove working");
+    setImageURL(defAvatar);
   };
 
   const onSubmit = (data) => {
+    if (
+      !data.avatar &&
+      !data.fullName &&
+      !data.email &&
+      !data.userName &&
+      !data.phone
+    ) {
+      alert("Can't update empty inputs!");
+      return;
+    }
+
     const isConfirmed = confirm(
       "Are you sure you want to update your details?",
     );
 
     if (isConfirmed) {
       const userArr = getLocal("novadesk_users");
+      const isExisted = userArr.find(
+        (item) => item.email === data.email || item.phone === data.phone,
+      );
+      if (isExisted) {
+        alert(
+          "Email or Phone number already registered kindly enter a new one",
+        );
+        return;
+      }
       const updatedArr = userArr.map((item) => {
         if (item.email === user.email) {
           return {
             ...item,
-            fullName: data.fullName,
-            userName: data.userName,
-            email: data.email,
-            phone: data.phone,
+            fullName: data.fullName || user.fullName,
+            userName: data.userName || user.userName,
+            email: data.email || user.email,
+            phone: data.phone || user.phone,
+            avatar: imageURL,
           };
         }
         return item;
       });
       setLocal("novadesk_users", updatedArr);
       setLocal("savedUser", {
-        fullName: data.fullName,
-        userName: data.userName,
-        email: data.email,
-        phone: data.phone,
+        fullName: data.fullName || user.userName,
+        userName: data.userName || user.userName,
+        email: data.email || user.email,
+        phone: data.phone || user.phone,
+        avatar: imageURL,
       });
       setUser({
-        fullName: data.fullName,
-        userName: data.userName,
-        email: data.email,
-        phone: data.phone,
+        fullName: data.fullName || user.userName,
+        userName: data.userName || user.userName,
+        email: data.email || user.email,
+        phone: data.phone || user.phone,
+        avatar: imageURL,
       });
       reset();
     }
   };
+
+  const { onChange: rhfOnChange, ...avatarRegister } = register("avatar");
 
   return (
     <form className="flex flex-col" action="" onSubmit={handleSubmit(onSubmit)}>
@@ -93,24 +143,21 @@ const Profile = () => {
           <div className="rounded-full overflow-hidden w-20 h-20 lg:w-24 lg:h-24">
             <img
               className="w-full object-cover"
-              src={user1}
+              src={imageURL}
               alt="profile-photo"
             />
           </div>
-          <div className="rounded-full  bg-white z-10 p-1 w-8 h-8 shadow-[0_4px_20px_rgba(0,0,0,0.2)]">
-            <img src={camera} alt="camera-icon" />
+          <div className="rounded-full  bg-white z-10 p-1.5 w-8 h-8 shadow-[0_4px_20px_rgba(0,0,0,0.2)]">
+            <img src={view} alt="camera-icon" />
           </div>
         </div>
 
         <div className="flex gap-1 flex-col ">
           <h2 className="font-semibold lg:text-lg">Profile Photo</h2>
-          <p className="text-gray-600">JPG,PNG or WebP. Max size 2 MB.</p>
+          <p className="text-gray-600">JPG,PNG or WebP. Max size 512 KB.</p>
           <div className="flex flex-col lg:flex-row gap-4">
             <div className="flex items-center justify-center border border-gray-400 rounded-lg p-1 lg:p-2 cursor-pointer">
-              <label
-                className="flex gap-0.5 cursor-pointer"
-                htmlFor="profile-photo"
-              >
+              <label className="flex gap-0.5 cursor-pointer" htmlFor="avatar">
                 <img
                   className="w-6 cursor-pointer"
                   src={upload}
@@ -120,12 +167,14 @@ const Profile = () => {
               </label>
               <input
                 type="file"
-                id="profile-photo"
+                {...avatarRegister}
+                onChange={(e) => {
+                  rhfOnChange(e);
+                  handleAvatarUpdate(e);
+                }}
+                id="avatar"
                 accept="image/png, image/jpeg, image/webp"
                 className="hidden"
-                onChange={(e) => {
-                  handleImageChange(e);
-                }}
               />
             </div>
 
@@ -134,9 +183,12 @@ const Profile = () => {
               onClick={handleRemove}
               className="text-red-500 cursor-pointer"
             >
-              Remove
+              Remove Photo
             </button>
           </div>
+          {errors.avatar && (
+            <p className="text-red-500">{errors.avatar.message}</p>
+          )}
         </div>
       </div>
 
@@ -150,7 +202,7 @@ const Profile = () => {
             <input
               className="border border-gray-400 rounded-lg p-2 w-full"
               {...register("fullName")}
-              placeholder={user.userName || ""}
+              placeholder={user.userName || "Please Enter your Full Name"}
               type="text"
               id="name"
             />
@@ -163,7 +215,7 @@ const Profile = () => {
             <input
               className="border border-gray-400 rounded-lg p-2 w-full"
               {...register("userName")}
-              placeholder={user.userName || "please enter a unique userName"}
+              placeholder={user.userName || "Please enter a unique userName"}
               type="text"
               id="name"
             />
@@ -176,7 +228,7 @@ const Profile = () => {
             <input
               className="border border-gray-400 rounded-lg p-2 w-full"
               {...register("email")}
-              placeholder={user.email || ""}
+              placeholder={user.email || "Enter you email"}
               type="text"
               id="name"
             />
@@ -189,7 +241,7 @@ const Profile = () => {
             <input
               className="border border-gray-400 rounded-lg p-2 w-full"
               {...register("phone")}
-              placeholder={user.phone || "enter your phone number"}
+              placeholder={user.phone || "Enter your phone number"}
               type="text"
               id="name"
             />
@@ -209,6 +261,7 @@ const Profile = () => {
               className="p-2 rounded-lg border border-gray-400 cursor-pointer hover:bg-gray-100"
               type="button"
               onClick={() => {
+                setImageURL(user.avtar || defAvatar);
                 reset();
               }}
             >
