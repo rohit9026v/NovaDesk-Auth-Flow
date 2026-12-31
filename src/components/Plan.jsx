@@ -3,9 +3,11 @@ import useAuth from "../hooks/useAuth";
 import bg from "../assets/icons/bg.png";
 import correct from "../assets/icons/correct.png";
 import tick from "../assets/icons/tick2.png";
+import { useNavigate } from "react-router-dom";
 
 const Plan = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   return (
     <div className="flex flex-col bg-[#F9FAFB] flex-1">
@@ -21,7 +23,7 @@ const Plan = () => {
 
         <div className="flex flex-col gap-1 items-center justify-center text-center">
           <h1 className="text-2xl lg:text-3xl 2xl:text-4xl font-bold">
-            Welcome,{user.userName}!
+            Welcome,{user.fullName}!
           </h1>
           <p className="text-[#A5B4FC] text:base lg:text-lg">
             Start free for 14 days or unlock full power with Pro. Switch plans
@@ -164,6 +166,9 @@ const Plan = () => {
               <button
                 type="button"
                 className="border w-full border-gray-400 rounded-lg p-2 transition cursor-pointer hover:bg-indigo-500 hover:text-white"
+                onClick={() => {
+                  navigate("/payment");
+                }}
               >
                 Upgrade to pro
               </button>

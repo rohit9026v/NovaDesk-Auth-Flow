@@ -14,7 +14,7 @@ import SuccessModal from "./SuccessModal";
 
 const signUpSchema = z
   .object({
-    userName: z.string().trim().min(3, "Min 3 characers are required"),
+    fullName: z.string().trim().min(3, "Min 3 characers are required"),
     email: z
       .string()
       .trim()
@@ -48,7 +48,7 @@ const SignUp = () => {
   } = useForm({
     resolver: zodResolver(signUpSchema),
     defaultValues: {
-      userName: "",
+      fullName: "",
       email: "",
       password: "",
     },
@@ -80,17 +80,17 @@ const SignUp = () => {
         onSubmit={handleSubmit(onSubmit)}
       >
         <div className="flex flex-col gap-1">
-          <label htmlFor="userName" className="font-semibold ">
+          <label htmlFor="fullName" className="font-semibold ">
             Full Name
           </label>
           <input
             className="rounded-lg w-full border-gray-300 border bg-gray-100 p-2 focus:outline-none focus:ring-4 focus:border-[#5246E5] focus:ring-[#5246E5]/10 focus:bg-white duration-200 ease-in-out"
-            id="userName"
+            id="fullName"
             placeholder="John Doe"
-            {...register("userName")}
+            {...register("fullName")}
           />
-          {errors.userName && (
-            <p className="text-red-500">{errors.userName.message}</p>
+          {errors.fullName && (
+            <p className="text-red-500">{errors.fullName.message}</p>
           )}
         </div>
 

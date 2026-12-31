@@ -114,7 +114,7 @@ const Nav = () => {
                   </div>
 
                   <div>
-                    <h3 className="font-semibold">{user.userName}</h3>
+                    <h3 className="font-semibold">{user.fullName}</h3>
                     <p className="text-gray-600 whitespace-pre-wrap text-xs lg:text-sm">
                       {user.email}
                     </p>

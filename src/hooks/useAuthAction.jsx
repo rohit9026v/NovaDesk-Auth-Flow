@@ -15,13 +15,13 @@ const useAuthAction = () => {
     );
     if (existed) {
       setUser({
-        userName: existed.userName,
+        fullName: existed.fullName,
         email: existed.email,
       });
 
       if (rememberMe) {
         setLocal("savedUser", {
-          userName: existed.userName,
+          fullName: existed.fullName,
           email: existed.email,
         });
       }
@@ -31,7 +31,7 @@ const useAuthAction = () => {
     }
   };
 
-  const signUp = ({ userName, email, password }) => {
+  const signUp = ({ fullName, email, password }) => {
     const usersArr = getLocal("novadesk_users") || [];
     const existingUser = usersArr.some((item) => item.email === email);
 
@@ -40,7 +40,7 @@ const useAuthAction = () => {
       return false;
     }
 
-    usersArr.push({ userName, email, password });
+    usersArr.push({ fullName, email, password });
     setLocal("novadesk_users", usersArr);
     return true;
   };

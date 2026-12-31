@@ -9,7 +9,7 @@ import { createPortal } from "react-dom";
 const SuccessModal = () => {
   const navigate = useNavigate();
 
-  const [time, setTime] = useState(5);
+  const [time, setTime] = useState(3);
 
   useEffect(() => {
     const timerId = setInterval(() => {

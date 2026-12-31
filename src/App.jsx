@@ -38,6 +38,7 @@ const App = () => {
           <Route element={<AppLayout />}>
             <Route path="plans" element={<Plan />} />
             <Route path="payment" element={<Payment />} />
+            <Route path="payment" element={<Payment />} />
             <Route path="dashBoard" element={<DashBoard />} />
             <Route path="settings" element={<SettingLayout />}>
               <Route path="preference" element={<Preference />} />

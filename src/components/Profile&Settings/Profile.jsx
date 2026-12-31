@@ -36,7 +36,7 @@ const ProfileSchema = z.object({
     .max(10, "Please enter number without prefix")
     .optional()
     .refine(
-      (values) => !values || /^\d{10}$/.test(val),
+      (values) => !values || /^\d{10}$/.test(values),
       "Please enter a valid phone number",
     ),
 });
@@ -93,15 +93,20 @@ const Profile = () => {
 
     if (isConfirmed) {
       const userArr = getLocal("novadesk_users");
-      const isExisted = userArr.find(
-        (item) => item.email === data.email || item.phone === data.phone,
-      );
-      if (isExisted) {
-        alert(
-          "Email or Phone number already registered kindly enter a new one",
-        );
-        return;
-      }
+      userArr.find((item) => {
+        if (item.email === data.email) {
+          alert("Email already registered kindly enter a new one");
+          return;
+        }
+        if (item.phone === data.phone) {
+          alert("Phone number already registered kindly enter a new one");
+          return;
+        }
+        if (item.userName === data.userName) {
+          alert("userName already registered kindly enter a new one");
+          return;
+        }
+      });
       const updatedArr = userArr.map((item) => {
         if (item.email === user.email) {
           return {
@@ -117,14 +122,14 @@ const Profile = () => {
       });
       setLocal("novadesk_users", updatedArr);
       setLocal("savedUser", {
-        fullName: data.fullName || user.userName,
+        fullName: data.fullName || user.fullName,
         userName: data.userName || user.userName,
         email: data.email || user.email,
         phone: data.phone || user.phone,
         avatar: imageURL,
       });
       setUser({
-        fullName: data.fullName || user.userName,
+        fullName: data.fullName || user.fullName,
         userName: data.userName || user.userName,
         email: data.email || user.email,
         phone: data.phone || user.phone,
@@ -202,7 +207,7 @@ const Profile = () => {
             <input
               className="border border-gray-400 rounded-lg p-2 w-full"
               {...register("fullName")}
-              placeholder={user.userName || "Please Enter your Full Name"}
+              placeholder={user.fullName || "Please Enter your Full Name"}
               type="text"
               id="name"
             />
